@@ -12,6 +12,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sihan Wu (Sabrina) - Camp Counselor & Outdoor Enthusiast</title>
+
+    <!-- ===== Favicon ===== -->
+    <link rel="icon" type="image/png" sizes="16x16"  href="favicon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32"  href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -82,7 +90,7 @@
 
         header {
             text-align: center;
-            padding: 70px 20px 50px;
+            padding: 70px 20px 34px;
             background:
                 radial-gradient(circle at 50% 120%, rgba(46, 92, 78, 0.12) 0%, transparent 60%),
                 radial-gradient(circle at 10% 20%, rgba(200, 230, 210, 0.4) 0%, transparent 40%),
@@ -239,6 +247,29 @@
             box-shadow: 0 10px 20px rgba(46, 92, 78, 0.15);
             color: #1E4035;
         }
+
+        /* ===== header 底部的小朋友牵手装饰 ===== */
+        .kids-lineup {
+            margin-top: 32px;
+            line-height: 0;
+            position: relative;
+            z-index: 2;
+            animation: riseIn .85s .56s backwards cubic-bezier(.2,.7,.3,1);
+        }
+        .kids-lineup img {
+            display: block;
+            width: 100%;
+            max-width: 560px;
+            height: auto;
+            margin: 0 auto;
+            filter: drop-shadow(0 8px 14px rgba(46,92,78,0.18));
+            transition: transform .4s ease;
+        }
+        .kids-lineup img:hover { transform: translateY(-4px) scale(1.02); }
+
+        /* 照片墙下方的变体 */
+        .kids-lineup--inline { margin: 10px auto 26px; }
+        .kids-lineup--inline img { max-width: 460px; opacity: .92; }
 
         /* ===== 头部入场动画 ===== */
         @keyframes riseIn {
@@ -892,6 +923,12 @@
             .hc-sub { font-size: 0.72em; }
 
             .exp-company { margin-left: 0; }
+
+            /* 小朋友牵手图：移动端 */
+            .kids-lineup { margin-top: 22px; }
+            .kids-lineup img { max-width: 100%; }
+            .kids-lineup--inline { margin: 6px auto 20px; }
+            .kids-lineup--inline img { max-width: 100%; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -899,7 +936,7 @@
             .marquee-track, .film-track, .floating-icon, .polaroid,
             .photo-wrapper::before, header::before, header::after { animation: none !important; }
             .photo-wrapper, header > p, h1, .subtitle, .availability-line, .keywords,
-            .quality-sticker, .cert-modal-inner { animation: none !important; }
+            .quality-sticker, .cert-modal-inner, .kids-lineup { animation: none !important; }
         }
     </style>
 </head>
@@ -962,6 +999,11 @@
                 <span class="tag">🏕️ Sports & Outdoor Enthusiast</span>
                 <span class="tag">📸 Photography & Music</span>
                 <span class="tag">🗺️ Independent traveler(30+ cities)</span>
+            </div>
+
+            <!-- ===== 小朋友牵手装饰（页头底部） ===== -->
+            <div class="kids-lineup">
+                <img src="kids-lineup.png" alt="Campers of different skin tones and hair colors holding hands" loading="lazy">
             </div>
         </header>
 
@@ -1032,6 +1074,11 @@
                 <div class="polaroid" style="--x: 50%; --y: calc(88% + 94px); --r: 0deg; --delay: 0.6s;">
                     <img src="kid8.jpg" alt="Camp memory 8">
                 </div>
+            </div>
+
+            <!-- ===== 小朋友牵手装饰（照片墙下方） ===== -->
+            <div class="kids-lineup kids-lineup--inline">
+                <img src="kids-lineup.png" alt="Campers of different skin tones and hair colors holding hands" loading="lazy">
             </div>
 
             <!-- 可展开的肖像权说明 -->
