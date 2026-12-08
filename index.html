@@ -281,7 +281,7 @@
         .hc-img { width: 96px; height: 68px; border-radius: 8px; overflow: hidden; }
         .hc-img img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* 加快摄影集速度从 90s 到 40s */
+        /* 加快摄影集速度 40s */
         .film-strip { background-color: #111; padding: 35px 0; overflow: hidden; border-radius: 12px; box-shadow: inset 0 0 30px rgba(0,0,0,0.9); }
         .film-track { display: flex; width: max-content; animation: scrollFilm 40s linear infinite; }
         .film-track:hover { animation-play-state: paused; }
@@ -439,7 +439,7 @@
             </div>
         </section>
 
-        <!-- 皮影戏板块（交互增强 & 图片极小化） -->
+        <!-- 皮影戏板块 -->
         <section id="puppetShow" class="reveal">
             <h2>Shadow Puppet Show — A Story Told by Kids</h2>
             <p class="section-sub">One cardboard frame, one lamp, four days. Watch the curtains part and the timeline auto-play as you scroll into view. On the right, you'll see the exact skills each camper unlocked along the way.</p>
@@ -501,7 +501,7 @@
                 <button type="button" class="tl-replay" id="tlReplay">▶ Replay timeline</button>
             </div>
 
-            <!-- 极致缩小的缩略图 -->
+            <!-- 极小缩略图 -->
             <div class="mini-gallery">
                 <div class="mini-img" onclick="openLightboxImg('puppet-prep.jpg')"><img src="puppet-prep.jpg" alt="Materials"></div>
                 <div class="mini-img" onclick="openLightboxImg('puppet-cutouts.jpg')"><img src="puppet-cutouts.jpg" alt="Cutouts"></div>
@@ -525,7 +525,6 @@
             </div>
         </section>
 
-        <!-- 恢复完整的 Outdoor & Skills -->
         <section class="reveal">
             <h2>Outdoor &amp; Skills</h2>
             <div class="grid-2">
@@ -631,14 +630,26 @@
     </div>
 
     <script>
-        // ===== 1. 照片墙渲染 =====
+        // ===== 1. 照片墙渲染（恢复至 18 张完整清单） =====
         var photos = [
-            { src: "kpop.jpg", title: "K-pop Dance", category: "arts" },
-            { src: "ukulele.jpg", title: "Ukulele", category: "arts" },
-            { src: "climbing.jpg", title: "Rock Climbing", category: "sports" },
-            { src: "track.jpg", title: "Track & Field", category: "sports" },
-            { src: "snowmountain.jpg", title: "Snow Mountains", category: "outdoor" },
-            { src: "camping.jpg", title: "Wilderness Camping", category: "outdoor" }
+            { src: "kpop.jpg",            title: "K-pop Dance",              category: "arts" },
+            { src: "ukulele.jpg",         title: "Ukulele",                  category: "arts" },
+            { src: "musicfilm.jpg",       title: "Music Short Film",         category: "arts" },
+            { src: "bookbinding.jpg",     title: "Bookbinding",              category: "arts" },
+            { src: "climbing.jpg",        title: "Rock Climbing",            category: "sports" },
+            { src: "guzheng.jpg",         title: "Chinese GuZheng",          category: "arts" },
+            { src: "jungleexplore.jpg",   title: "Jungle Exploration",       category: "outdoor" },
+            { src: "track.jpg",           title: "Track & Field",            category: "sports" },
+            { src: "treeclimbing.jpg",    title: "Tree Climbing",            category: "outdoor" },
+            { src: "basketball.jpg",      title: "Basketball",               category: "sports" },
+            { src: "swimming.jpg",        title: "Swimming",                 category: "sports" },
+            { src: "tiedye.jpg",          title: "Tie-dye & Leaf Printing",  category: "arts" },
+            { src: "archery.jpg",         title: "Archery",                  category: "sports" },
+            { src: "snowmountain.jpg",    title: "Snow Mountains",           category: "outdoor" },
+            { src: "naturephoto.jpg",     title: "Nature Photography",       category: "outdoor" },
+            { src: "jungle.jpg",          title: "Jungle Crash Landing",     category: "outdoor" },
+            { src: "speech.jpg",          title: "Speech",                   category: "arts" },
+            { src: "camping.jpg",         title: "Wilderness Camping",       category: "outdoor" }
         ];
         var visiblePhotos = [];
         var currentIndex = 0;
@@ -894,7 +905,6 @@
             startAuto();
         }
 
-        // 拖动皮影
         function makeDraggable(el) {
             if (!el) return;
             var dragging = false, offX = 0, offY = 0;
