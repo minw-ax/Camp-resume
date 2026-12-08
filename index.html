@@ -46,7 +46,10 @@
         ::-webkit-scrollbar-thumb { background: #9CB8A9; border-radius: 6px; border: 3px solid var(--bg-color); }
         ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 
-        a, button, .tag, .filter-btn, .case-tab, .polaroid, .photo-card, .film-frame, .lb-nav, .lb-close, .cert-link, .cert-modal-close, .consent-toggle, .honor-cert-card, .device-hint-close, .play-node, .proof-card {
+        a, button, .tag, .filter-btn, .case-tab, .polaroid, .photo-card, .film-frame,
+        .lb-nav, .lb-close, .cert-link, .cert-modal-close, .consent-toggle,
+        .honor-cert-card, .device-hint-close, .play-node, .proof-card, .proof-shot,
+        .role-card, .puppet-stage-btn, .puppet-figure {
             cursor: pointer;
         }
 
@@ -54,7 +57,7 @@
 
         .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
 
-        /* ===== 移动端顶部提示条 ===== */
+        /* ===== 移动端提示条 ===== */
         .device-hint {
             display: none;
             align-items: center;
@@ -279,7 +282,7 @@
         .availability-line  { animation: riseIn .85s .40s backwards cubic-bezier(.2,.7,.3,1); }
         .keywords           { animation: riseIn .85s .48s backwards cubic-bezier(.2,.7,.3,1); }
 
-        /* ===== 全宽通栏滚动横幅 ===== */
+        /* ===== 通栏滚动横幅 ===== */
         .marquee-band {
             position: relative;
             overflow: hidden;
@@ -694,7 +697,7 @@
 
         footer { text-align: center; padding: 20px; color: var(--text-light); font-size: 0.9em; }
 
-        /* ===== 常驻三大品质徽章 ===== */
+        /* ===== 常驻品质徽章 ===== */
         .quality-rail {
             position: fixed;
             left: 26px;
@@ -764,7 +767,7 @@
             to   { opacity: 1; transform: translateX(0) rotate(var(--rot, 0deg)); }
         }
 
-        /* ===== 弹窗通用（CPR + 文档） ===== */
+        /* ===== 通用弹窗 ===== */
         .cert-modal {
             position: fixed; inset: 0;
             z-index: 1100;
@@ -847,7 +850,6 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
 
-        /* 文档弹窗内容排版 */
         .doc-body { font-size: 0.9em; color: #3C4F46; line-height: 1.65; }
         .doc-body h4 {
             font-family: 'Lora', serif;
@@ -893,7 +895,7 @@
         }
         .positioning strong { color: var(--primary); }
 
-        /* ===== 教学闭环：案例切换 ===== */
+        /* ===== 教学闭环 ===== */
         .case-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
         .case-tab {
             background: #fff; border: 1.5px solid #DDE7E1; color: var(--primary);
@@ -913,6 +915,16 @@
             font-style: italic;
             margin: 4px 0 20px;
             min-height: 1.5em;
+        }
+        .case-safety {
+            font-size: 0.82em;
+            color: #A9766E;
+            background: #FDF7F6;
+            border: 1px solid #EFD9D4;
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin: -8px 0 18px;
+            line-height: 1.55;
         }
 
         .loop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -992,7 +1004,6 @@
             line-height: 1.45;
         }
 
-        /* Before / After */
         .ba-wrap {
             display: grid;
             grid-template-columns: 1fr auto 1fr;
@@ -1027,10 +1038,9 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 1.5em; color: #9CB8A9;
         }
-
         .plan-cta { margin-top: 20px; text-align: center; }
 
-        /* ===== 话剧板块：舞台 ===== */
+        /* ===== 话剧板块 ===== */
         .stage-wrap {
             position: relative;
             border-radius: 18px;
@@ -1106,7 +1116,6 @@
             letter-spacing: .3px;
         }
 
-        /* 话剧时间线 */
         .play-timeline { display: flex; gap: 8px; margin: 0 0 16px; }
         .play-node {
             flex: 1;
@@ -1171,7 +1180,6 @@
         .pp-row.proof b { color: #8A6D3B; }
         .pp-row.proof { color: #7A5C2E; }
 
-        /* Cue sheet */
         .cue-wrap { margin-top: 26px; }
         .cue-head {
             display: flex;
@@ -1205,9 +1213,7 @@
             transition: background .35s ease;
         }
         .cue-table td:first-child { font-weight: 700; color: #2E5C4E; white-space: nowrap; }
-        .cue-table tr.cue-active td { background: #EAF2ED; }
 
-        /* 证据卡 */
         .proof-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -1243,7 +1249,285 @@
         .proof-meta strong { display: block; font-size: 0.84em; color: var(--primary); line-height: 1.35; }
         .proof-meta span { font-size: 0.73em; color: var(--text-light); }
 
-        /* ===== 滚动入场动画 ===== */
+        /* ===== 皮影戏板块 ===== */
+        .puppet-intro {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 22px;
+            margin-bottom: 26px;
+            align-items: stretch;
+        }
+        .puppet-stage {
+            position: relative;
+            border-radius: 16px;
+            background: radial-gradient(ellipse at 50% 45%, #F6E3B4 0%, #E9C98C 32%, #7A5A2E 72%, #2A1E10 100%);
+            min-height: 320px;
+            overflow: hidden;
+            box-shadow: inset 0 0 60px rgba(0,0,0,.55), 0 10px 26px rgba(0,0,0,.18);
+            border: 3px solid #4A3520;
+            touch-action: none;
+            user-select: none;
+        }
+        .puppet-stage::after {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+            background-size: 4px 4px;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+        .puppet-hint {
+            position: absolute;
+            top: 10px; left: 50%;
+            transform: translateX(-50%);
+            font-size: .7em;
+            font-weight: 700;
+            color: #FFF3D9;
+            background: rgba(0,0,0,.35);
+            border: 1px solid rgba(255,255,255,.2);
+            padding: 4px 12px;
+            border-radius: 999px;
+            letter-spacing: .5px;
+            z-index: 4;
+            white-space: nowrap;
+        }
+        .puppet-figure {
+            position: absolute;
+            width: 92px; height: 120px;
+            cursor: grab;
+            z-index: 3;
+            filter: drop-shadow(0 8px 10px rgba(0,0,0,.45));
+            transition: filter .2s ease;
+        }
+        .puppet-figure:active { cursor: grabbing; filter: drop-shadow(0 12px 14px rgba(0,0,0,.55)); }
+        .puppet-figure svg { width: 100%; height: 100%; display: block; }
+        .puppet-figure .stick {
+            position: absolute;
+            left: 50%; bottom: -46px;
+            width: 3px; height: 46px;
+            background: linear-gradient(#8A6A3A, #4A3520);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        .puppet-figure .handle {
+            position: absolute;
+            left: 50%; bottom: -52px;
+            width: 12px; height: 12px;
+            background: #C9A063;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 1px 2px rgba(0,0,0,.4);
+        }
+        .puppet-subtitle {
+            position: absolute;
+            bottom: 12px; left: 12px; right: 12px;
+            z-index: 5;
+            background: rgba(20, 14, 6, .82);
+            color: #FFF3D9;
+            font-size: .82em;
+            line-height: 1.45;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,.12);
+            min-height: 58px;
+        }
+        .puppet-subtitle b { color: #E6C99A; }
+        .puppet-subtitle .line { display: block; }
+        .puppet-subtitle .line + .line { margin-top: 4px; opacity: .85; font-size: .92em; }
+
+        .puppet-stage-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .puppet-stage-btn {
+            flex: 1;
+            min-width: 110px;
+            background: #fff;
+            border: 1.5px solid #DDE7E1;
+            color: var(--primary);
+            font-family: inherit;
+            font-size: .82em;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 999px;
+            transition: all .25s ease;
+        }
+        .puppet-stage-btn:hover { border-color: var(--primary); background: #F4F8F6; }
+        .puppet-stage-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        .puppet-side {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .puppet-fact {
+            background: #F8FBF9;
+            border: 1px solid #DCE8E2;
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: .88em;
+            color: #3C4F46;
+            line-height: 1.55;
+        }
+        .puppet-fact b {
+            display: block;
+            color: var(--primary);
+            font-size: .78em;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .puppet-fact .emoji { margin-right: 6px; }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 6px 0 26px;
+        }
+        .role-card {
+            background: #fff;
+            border: 1.5px solid #E3EDE7;
+            border-radius: 12px;
+            padding: 14px 12px;
+            text-align: center;
+            transition: all .25s ease;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .role-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(46,92,78,.1); }
+        .role-card.active { border-color: var(--primary); background: #F4FAF6; box-shadow: 0 8px 18px rgba(46,92,78,.12); }
+        .role-card .role-emoji { font-size: 1.6em; display: block; margin-bottom: 4px; }
+        .role-card strong {
+            display: block;
+            font-size: .85em;
+            color: var(--primary);
+            margin-bottom: 3px;
+        }
+        .role-card span {
+            font-size: .72em;
+            color: #6E8C7D;
+            line-height: 1.4;
+            display: block;
+        }
+
+        .proof-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 26px;
+        }
+        .proof-shot {
+            background: #fff;
+            padding: 9px 9px 34px;
+            border-radius: 4px;
+            box-shadow: 0 6px 16px rgba(0,0,0,.12);
+            transform: rotate(var(--r, 0deg));
+            transition: transform .3s ease, box-shadow .3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            text-align: left;
+            position: relative;
+        }
+        .proof-shot:nth-child(1) { --r: -2.5deg; }
+        .proof-shot:nth-child(2) { --r: 1.8deg; }
+        .proof-shot:nth-child(3) { --r: -1.4deg; }
+        .proof-shot:nth-child(4) { --r: 2.2deg; }
+        .proof-shot:hover {
+            transform: rotate(0deg) scale(1.06) translateY(-3px);
+            box-shadow: 0 14px 30px rgba(46,92,78,.25);
+            z-index: 2;
+        }
+        .proof-shot .shot-img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 3px;
+            overflow: hidden;
+            background: #1E1B16;
+            position: relative;
+        }
+        .proof-shot .shot-img img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: contrast(1.1) saturate(.95) brightness(.96);
+        }
+        .proof-shot .shot-img::after {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+            background-size: 3px 3px;
+            mix-blend-mode: screen;
+            pointer-events: none;
+        }
+        .proof-shot .shot-cap {
+            position: absolute;
+            bottom: 9px; left: 11px; right: 11px;
+            font-size: .72em;
+            color: #4A6B5D;
+            font-weight: 600;
+            line-height: 1.3;
+            font-family: 'Lora', serif;
+            font-style: italic;
+        }
+        .proof-shot .shot-num {
+            position: absolute;
+            top: -8px; right: -8px;
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            font-size: .68em;
+            font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,.2);
+        }
+
+        .proof-strip-note {
+            margin-top: 18px;
+            font-size: .78em;
+            color: #6E8C7D;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .guide-loop {
+            margin-top: 26px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+        .guide-step {
+            background: #F8FBF9;
+            border: 1px solid #DCE8E2;
+            border-radius: 10px;
+            padding: 12px 10px;
+            font-size: .74em;
+            color: #3C4F46;
+            line-height: 1.5;
+            position: relative;
+        }
+        .guide-step::before {
+            content: attr(data-step);
+            display: block;
+            font-family: 'Lora', serif;
+            font-weight: 700;
+            color: #D4A373;
+            font-size: 1em;
+            margin-bottom: 3px;
+        }
+        .guide-step strong {
+            display: block;
+            color: var(--primary);
+            font-size: .95em;
+            margin-bottom: 3px;
+        }
+
+        /* ===== 滚动入场 ===== */
         .reveal {
             opacity: 0;
             transform: translateY(32px);
@@ -1273,6 +1557,10 @@
         @media (max-width: 860px) {
             .loop-grid { grid-template-columns: repeat(2, 1fr); }
             .proof-grid { grid-template-columns: repeat(2, 1fr); }
+            .puppet-intro { grid-template-columns: 1fr; }
+            .role-grid { grid-template-columns: 1fr 1fr; }
+            .proof-strip { grid-template-columns: 1fr 1fr; }
+            .guide-loop { grid-template-columns: 1fr 1fr; }
         }
 
         @media (max-width: 768px) {
@@ -1312,7 +1600,6 @@
             .marquee-band::before, .marquee-band::after { width: 50px; }
 
             .cert-modal-inner { padding: 20px; }
-
             .honor-cert-card { flex-direction: row; }
             .hc-img { width: 80px; height: 58px; }
             .hc-title { font-size: 0.85em; }
@@ -1325,7 +1612,6 @@
             .kids-lineup--inline { margin: 6px auto 20px; }
             .kids-lineup--inline img { max-width: 100%; }
 
-            /* 新板块移动端 */
             .positioning { font-size: 0.95em; padding: 14px 16px; }
             .loop-grid { grid-template-columns: 1fr; gap: 12px; }
             .loop-step { padding: 18px 16px 14px; }
@@ -1342,8 +1628,12 @@
             .stage-content { padding: 26px 18px; }
         }
 
-        @media (max-width: 420px) {
+        @media (max-width: 480px) {
             .proof-grid { grid-template-columns: 1fr; }
+            .role-grid { grid-template-columns: 1fr; }
+            .guide-loop { grid-template-columns: 1fr; }
+            .puppet-stage { min-height: 280px; }
+            .puppet-figure { width: 76px; height: 100px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1355,19 +1645,19 @@
             .stage-curtain { transition: none !important; }
             .loop-step { opacity: 1 !important; transform: none !important; }
             .loop-step::before { transform: scaleX(1) !important; }
-            .cue-table tr.cue-active td { background: #EAF2ED; }
+            .proof-shot, .role-card, .puppet-figure { transition: none !important; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ===== 移动端顶部提示条 ===== -->
+    <!-- ===== 移动端提示条 ===== -->
     <div class="device-hint" id="deviceHint">
         <span>💻 For the best experience, view this site on a desktop.</span>
         <button type="button" class="device-hint-close" id="deviceHintClose" aria-label="Dismiss">&times;</button>
     </div>
 
-    <!-- ===== 全宽通栏滚动横幅 ===== -->
+    <!-- ===== 通栏滚动横幅 ===== -->
     <div class="marquee-band" aria-label="My core philosophy as a counselor">
         <div class="marquee-track">
             <div class="marquee-group">
@@ -1447,10 +1737,10 @@
             </p>
 
             <div class="case-tabs" id="caseTabs">
-                <button type="button" class="case-tab active" data-case="car">🔧 Bottle Car</button>
-                <button type="button" class="case-tab" data-case="camera">📷 Pinhole Camera</button>
+                <button type="button" class="case-tab active" data-case="arm">🦾 Paper Robot Arm</button>
+                <button type="button" class="case-tab" data-case="scope">🔭 DIY Telescope</button>
+                <button type="button" class="case-tab" data-case="flute">🎵 Straw Pan Flute</button>
                 <button type="button" class="case-tab" data-case="uke">🎸 Ukulele</button>
-                <button type="button" class="case-tab" data-case="play">🎭 Camp Play</button>
             </div>
 
             <p class="case-intro" id="caseIntro"></p>
@@ -1514,14 +1804,13 @@
                 on stage or backstage.
             </p>
 
-            <!-- 舞台（滚动进入后幕布拉开） -->
             <div class="stage-wrap" id="stageWrap">
                 <div class="stage-curtain left"></div>
                 <div class="stage-curtain right"></div>
                 <div class="stage-glow"></div>
                 <div class="stage-content">
                     <div class="sc-eyebrow">Signature Project · 5 Days</div>
-                    <!-- TODO: 换成你真实的剧目名/来源 -->
+                    <!-- TODO: 换成你真实的剧目名 -->
                     <h3>“The Lost Lantern” — an adapted folk tale</h3>
                     <p>A 20-minute play written down from a longer story so that eight campers could each carry a scene,
                        and four more could run the tech desk: PPT, music, and lights.</p>
@@ -1536,7 +1825,6 @@
                 </div>
             </div>
 
-            <!-- 时间线 -->
             <div class="play-timeline" id="playTimeline" role="tablist" aria-label="Play production stages">
                 <button type="button" class="play-node active" data-stage="adapt" role="tab" aria-selected="true">
                     <span class="pn-index">01</span>Adapt
@@ -1557,11 +1845,10 @@
 
             <div class="play-panel" id="playPanel" role="tabpanel"><!-- JS 渲染 --></div>
 
-            <!-- Cue Sheet -->
             <div class="cue-wrap">
                 <div class="cue-head">
                     <h4>🎛️ Cue Sheet — what the tech crew actually runs</h4>
-                    <span>hover to pause · the highlight follows the show</span>
+                    <span>a one-page sheet campers could read and run</span>
                 </div>
                 <table class="cue-table" id="cueTable">
                     <thead>
@@ -1574,7 +1861,6 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- TODO: 换成你真实的 cue -->
                         <tr><td>Cue 1</td><td>House open</td><td>Slide 1 — title</td><td>“Warm intro” fade in</td><td>Warm wash</td></tr>
                         <tr><td>Cue 2</td><td>Scene 1 start</td><td>Slide 2 — village</td><td>Music out</td><td>Stage left</td></tr>
                         <tr><td>Cue 3</td><td>Scene 2</td><td>Slide 4 — forest</td><td>“Travel” low</td><td>Blue wash</td></tr>
@@ -1585,7 +1871,6 @@
                 </table>
             </div>
 
-            <!-- 证据卡 -->
             <div class="proof-grid">
                 <button type="button" class="proof-card" data-doc="script">
                     <div class="proof-thumb">📜</div>
@@ -1615,7 +1900,6 @@
                         <span>The same sheet the campers ran on show day</span>
                     </div>
                 </button>
-                <!-- TODO: 换成真实的 PPT 截图和演出照片 -->
                 <button type="button" class="proof-card" data-lightbox="portfolio3.jpg|PPT background slide (placeholder)">
                     <div class="proof-thumb"><img src="portfolio3.jpg" alt="PPT background slide" loading="lazy"></div>
                     <div class="proof-meta">
@@ -1631,6 +1915,155 @@
                     </div>
                 </button>
             </div>
+        </section>
+
+        <!-- ================= NEW: Shadow Puppet Show ================= -->
+        <section id="puppetShow">
+            <h2>Shadow Puppet Show — A Camp Story in Four Hands</h2>
+            <p class="section-sub">
+                Four days, one cardboard frame, one lamp, and a group of kids who each owned one part of the show:
+                the story, the characters, the performance, and the audience. My job was not to perform — it was to
+                make sure every child had a role they could carry on their own.
+            </p>
+
+            <div class="puppet-intro">
+                <div>
+                    <div class="puppet-stage" id="puppetStage">
+                        <span class="puppet-hint">✋ Drag the figures — this is what an 8-year-old is doing on stage</span>
+
+                        <div class="puppet-figure" id="puppetA" style="left: 18%; top: 38%;" aria-label="Main puppet, drag to move">
+                            <svg viewBox="0 0 100 130" aria-hidden="true">
+                                <g fill="#2A1A08">
+                                    <path d="M50 18c-8 0-14 5-14 12 0 4-3 6-3 10 0 3 2 5 5 5l-6 6 4 10h4l2-8 4 26h-8l-3 22h8l4-14 5 18h6l-2-22-4-30h6l4 30h6l-4-32 8-6-4-10 2-8c-3-1-6-2-8-5-3-2-6-4-11-4z"/>
+                                    <circle cx="42" cy="26" r="2"/>
+                                </g>
+                            </svg>
+                            <span class="stick"></span>
+                            <span class="handle"></span>
+                        </div>
+
+                        <div class="puppet-figure" id="puppetB" style="left: 66%; top: 30%;" aria-label="Second puppet, drag to move">
+                            <svg viewBox="0 0 100 130" aria-hidden="true">
+                                <g fill="#2A1A08">
+                                    <path d="M50 22c-9 0-15 6-15 13 0 5-4 7-4 12 0 4 3 6 6 6l-7 8 6 12h6l2-10 6 30h-10l-4 20h10l6-14 8 16h8l-6-24-4-28h6l4 30h8l-4-32 10-8-6-12 4-8c-4-1-8-2-10-6-3-2-7-5-12-5z"/>
+                                    <circle cx="40" cy="30" r="2"/>
+                                </g>
+                            </svg>
+                            <span class="stick"></span>
+                            <span class="handle"></span>
+                        </div>
+
+                        <div class="puppet-subtitle" id="puppetSubtitle">
+                            <span class="line"><b>Narrator:</b> Long ago, a small village slept under a dark sky…</span>
+                            <span class="line">Try moving both figures at once. Two hands, one story.</span>
+                        </div>
+                    </div>
+
+                    <div class="puppet-stage-bar" id="puppetStageBar">
+                        <button type="button" class="puppet-stage-btn active" data-scene="open">Scene 1 · The dark sky</button>
+                        <button type="button" class="puppet-stage-btn" data-scene="meet">Scene 2 · They meet</button>
+                        <button type="button" class="puppet-stage-btn" data-scene="end">Scene 3 · The lantern returns</button>
+                    </div>
+                </div>
+
+                <div class="puppet-side">
+                    <div class="puppet-fact">
+                        <b><span class="emoji">✂️</span>Creativity &amp; fine motor</b>
+                        Campers designed their own characters from card paper, tape, and straws — cut, fold, and balance so the figure would move without tearing.
+                    </div>
+                    <div class="puppet-fact">
+                        <b><span class="emoji">📖</span>Imagination &amp; storytelling</b>
+                        The story team wrote the plot, the lines, and the ending — then rewrote it when a character was too hard to move.
+                    </div>
+                    <div class="puppet-fact">
+                        <b><span class="emoji">🎭</span>Expression &amp; hand-eye coordination</b>
+                        Performers spoke the lines while moving the puppets — one hand on the body, one hand on the arm, eyes on the cue.
+                    </div>
+                    <div class="puppet-fact">
+                        <b><span class="emoji">👀</span>Audience as a role</b>
+                        The audience had a job too: quiet hands, listening ears, and one compliment for each performer. Being a good audience is a skill.
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="media-subhead">Four Roles, One Show <span class="hint">— click a role to see what the camper actually did</span></h3>
+            <div class="role-grid" id="roleGrid">
+                <button type="button" class="role-card active" data-role="maker">
+                    <span class="role-emoji">✂️</span>
+                    <strong>Makers</strong>
+                    <span>Cut, fold, and balance the puppets</span>
+                </button>
+                <button type="button" class="role-card" data-role="writer">
+                    <span class="role-emoji">📖</span>
+                    <strong>Writers</strong>
+                    <span>Write the story, lines, and ending</span>
+                </button>
+                <button type="button" class="role-card" data-role="performer">
+                    <span class="role-emoji">🎭</span>
+                    <strong>Performers</strong>
+                    <span>Speak the lines and move the puppets</span>
+                </button>
+                <button type="button" class="role-card" data-role="audience">
+                    <span class="role-emoji">👀</span>
+                    <strong>Audience</strong>
+                    <span>Listen, react, and give one compliment</span>
+                </button>
+            </div>
+            <div class="puppet-fact" id="roleDetail" style="margin-top:-10px;">
+                <b>Makers — what the camper actually did</b>
+                Makers turned a flat piece of card paper into a figure that could move — they tested the joint, fixed the balance, and named the part that kept falling off.
+            </div>
+
+            <h3 class="media-subhead">What I Did as the Counselor <span class="hint">— from materials to final bow</span></h3>
+            <div class="guide-loop">
+                <div class="guide-step" data-step="Day 0">
+                    <strong>Set the frame</strong>
+                    Built the stage, lamp, and screen before campers arrived, so the first minute was “let's perform,” not “let's build.”
+                </div>
+                <div class="guide-step" data-step="Day 1">
+                    <strong>Assign roles</strong>
+                    Asked each camper what they wanted to do — not assigned. Every role had a visible product: a puppet, a line, a cue.
+                </div>
+                <div class="guide-step" data-step="Day 2">
+                    <strong>Coach, don't perform</strong>
+                    When a puppet dropped, I asked “which hand moved?” instead of reaching in. I stayed behind the screen, not in front of it.
+                </div>
+                <div class="guide-step" data-step="Day 3">
+                    <strong>Run a cue rehearsal</strong>
+                    One camper on lines, one on puppet A, one on puppet B, one on the lamp. I only called “cue” until they could call it themselves.
+                </div>
+                <div class="guide-step" data-step="Day 4">
+                    <strong>Hand over the show</strong>
+                    On show day, I sat in the audience. The campers ran the whole thing — including the bow and the compliment round.
+                </div>
+            </div>
+
+            <h3 class="media-subhead">Behind the Screen <span class="hint">— phone photos from the actual camp · click any to enlarge</span></h3>
+            <div class="proof-strip">
+                <button type="button" class="proof-shot" data-lightbox="puppet-prep.jpg|Day 1 · materials on the table: card paper, straws, tape, scissors">
+                    <span class="shot-num">1</span>
+                    <div class="shot-img"><img src="puppet-prep.jpg" alt="Puppet-making materials on a table" loading="lazy"></div>
+                    <span class="shot-cap">Day 1 · materials on the table</span>
+                </button>
+                <button type="button" class="proof-shot" data-lightbox="puppet-cutouts.jpg|Day 1 · cut-out characters before assembly">
+                    <span class="shot-num">2</span>
+                    <div class="shot-img"><img src="puppet-cutouts.jpg" alt="Cut-out paper puppet characters" loading="lazy"></div>
+                    <span class="shot-cap">Day 1 · cut-outs, before assembly</span>
+                </button>
+                <button type="button" class="proof-shot" data-lightbox="puppet-hold.jpg|Day 2 · a camper holding their puppet up to the light">
+                    <span class="shot-num">3</span>
+                    <div class="shot-img"><img src="puppet-hold.jpg" alt="A camper holding their puppet up to the light" loading="lazy"></div>
+                    <span class="shot-cap">Day 2 · holding it up to the light</span>
+                </button>
+                <button type="button" class="proof-shot" data-lightbox="puppet-watch.jpg|Day 4 · the audience, watching their own show">
+                    <span class="shot-num">4</span>
+                    <div class="shot-img"><img src="puppet-watch.jpg" alt="Campers watching the shadow puppet show" loading="lazy"></div>
+                    <span class="shot-cap">Day 4 · the audience, watching</span>
+                </button>
+            </div>
+            <p class="proof-strip-note">
+                These are phone photos, kept small on purpose — they are the real behind-the-scenes record, not a polished portfolio. Click to see them full size.
+            </p>
         </section>
 
         <!-- ================= Highlight Moments ================= -->
@@ -1806,7 +2239,7 @@
         </footer>
     </div>
 
-    <!-- ===== 常驻三大品质徽章 ===== -->
+    <!-- ===== 常驻品质徽章 ===== -->
     <aside class="quality-rail" aria-label="My three core qualities as a camp counselor">
         <div class="quality-sticker">
             <span class="q-icon" aria-hidden="true">⚡</span>
@@ -1831,7 +2264,7 @@
         </div>
     </aside>
 
-    <!-- ===== CPR 证书弹窗 ===== -->
+    <!-- ===== CPR 弹窗 ===== -->
     <div class="cert-modal" id="certModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
         <div class="cert-modal-inner">
             <button type="button" class="cert-modal-close" id="certClose" aria-label="Close">&times;</button>
@@ -1848,7 +2281,7 @@
         </div>
     </div>
 
-    <!-- ===== 文档弹窗（教学计划 / 剧本 / 日程 / BGM / Cue Sheet） ===== -->
+    <!-- ===== 文档弹窗 ===== -->
     <div class="cert-modal" id="docModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
         <div class="cert-modal-inner wide">
             <button type="button" class="cert-modal-close" id="docClose" aria-label="Close">&times;</button>
@@ -1899,4 +2332,166 @@
             { src: "ukulele.jpg",         title: "Ukulele",                  category: "arts" },
             { src: "musicfilm.jpg",       title: "Music Short Film",         category: "arts" },
             { src: "bookbinding.jpg",     title: "Bookbinding",              category: "arts" },
-            { src: "climbing.jpg",        title:
+            { src: "climbing.jpg",        title: "Rock Climbing",            category: "sports" },
+            { src: "guzheng.jpg",         title: "Chinese GuZheng",          category: "arts" },
+            { src: "jungleexplore.jpg",   title: "Jungle Exploration",       category: "outdoor" },
+            { src: "track.jpg",           title: "Track & Field",            category: "sports" },
+            { src: "treeclimbing.jpg",    title: "Tree Climbing",            category: "outdoor" },
+            { src: "basketball.jpg",      title: "Basketball",               category: "sports" },
+            { src: "swimming.jpg",        title: "Swimming",                 category: "sports" },
+            { src: "tiedye.jpg",          title: "Tie-dye & Leaf Printing",  category: "arts" },
+            { src: "archery.jpg",         title: "Archery",                  category: "sports" },
+            { src: "snowmountain.jpg",    title: "Snow Mountains",           category: "outdoor" },
+            { src: "naturephoto.jpg",     title: "Nature Photography",       category: "outdoor" },
+            { src: "jungle.jpg",          title: "Jungle Crash Landing",     category: "outdoor" },
+            { src: "speech.jpg",          title: "Speech",                   category: "arts" },
+            { src: "camping.jpg",         title: "Wilderness Camping",       category: "outdoor" }
+        ];
+
+        const honorCerts = [
+            { src: "honor-certificates.jpg", title: "Honors & Awards — Certificate Collection (partial)" }
+        ];
+
+        const wall = document.getElementById("photoWall");
+        const filterBar = document.getElementById("filterBar");
+
+        let visiblePhotos = [];
+        let currentIndex = 0;
+
+        function renderWall(filter) {
+            wall.innerHTML = "";
+            const list = filter === "all"
+                ? photos
+                : photos.filter(p => p.category === filter);
+
+            list.forEach((photo, i) => {
+                const card = document.createElement("div");
+                card.className = "photo-card";
+                card.style.animationDelay = (i * 0.05) + "s";
+                card.dataset.index = i;
+
+                card.innerHTML = `
+                    <img src="${photo.src}" alt="${photo.title}" loading="lazy">
+                    <div class="caption">${photo.title}</div>
+                `;
+
+                card.addEventListener("click", () => {
+                    visiblePhotos = list;
+                    openLightbox(i);
+                });
+
+                wall.appendChild(card);
+            });
+        }
+
+        filterBar.addEventListener("click", e => {
+            const btn = e.target.closest(".filter-btn");
+            if (!btn) return;
+            filterBar.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderWall(btn.dataset.filter);
+        });
+
+        /* ========== 灯箱 ========== */
+        const lightbox = document.getElementById("lightbox");
+        const lbImg = document.getElementById("lbImg");
+        const lbCaption = document.getElementById("lbCaption");
+        const lbCount = document.getElementById("lbCount");
+        const lbClose = document.getElementById("lbClose");
+        const lbPrev = document.getElementById("lbPrev");
+        const lbNext = document.getElementById("lbNext");
+
+        function openLightbox(index) {
+            currentIndex = index;
+            showLightboxPhoto();
+            lightbox.classList.add("show");
+            document.body.style.overflow = "hidden";
+        }
+
+        function showLightboxPhoto() {
+            const photo = visiblePhotos[currentIndex];
+            lbImg.src = photo.src;
+            lbImg.alt = photo.title;
+            lbCaption.textContent = photo.title;
+            lbCount.textContent = `${currentIndex + 1} / ${visiblePhotos.length}`;
+            lbImg.style.animation = "none";
+            void lbImg.offsetWidth;
+            lbImg.style.animation = "";
+            lbPrev.style.visibility = visiblePhotos.length > 1 ? "visible" : "hidden";
+            lbNext.style.visibility = visiblePhotos.length > 1 ? "visible" : "hidden";
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove("show");
+            document.body.style.overflow = "";
+        }
+
+        function nextPhoto() {
+            if (!visiblePhotos.length) return;
+            currentIndex = (currentIndex + 1) % visiblePhotos.length;
+            showLightboxPhoto();
+        }
+
+        function prevPhoto() {
+            if (!visiblePhotos.length) return;
+            currentIndex = (currentIndex - 1 + visiblePhotos.length) % visiblePhotos.length;
+            showLightboxPhoto();
+        }
+
+        lbClose.addEventListener("click", closeLightbox);
+        lbNext.addEventListener("click", e => { e.stopPropagation(); nextPhoto(); });
+        lbPrev.addEventListener("click", e => { e.stopPropagation(); prevPhoto(); });
+        lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+
+        const honorCertCard = document.getElementById("honorCertCard");
+        if (honorCertCard) {
+            const openHonorCerts = () => { visiblePhotos = honorCerts; openLightbox(0); };
+            honorCertCard.addEventListener("click", openHonorCerts);
+            honorCertCard.addEventListener("keydown", e => {
+                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openHonorCerts(); }
+            });
+        }
+
+        /* ========== CPR 弹窗 ========== */
+        const certBtn = document.getElementById("cprCertBtn");
+        const certModal = document.getElementById("certModal");
+        const certClose = document.getElementById("certClose");
+
+        function openCertModal() {
+            certModal.classList.add("show");
+            certModal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+        }
+        function closeCertModal() {
+            certModal.classList.remove("show");
+            certModal.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+        }
+        if (certBtn && certModal && certClose) {
+            certBtn.addEventListener("click", openCertModal);
+            certClose.addEventListener("click", closeCertModal);
+            certModal.addEventListener("click", e => { if (e.target === certModal) closeCertModal(); });
+        }
+
+        /* ============================================================
+           How I Teach a Skill — 四个案例
+           ============================================================ */
+        const teachData = {
+            arm: {
+                intro: "Paper robot arm — ages 8–14, 8–15 campers, 60 minutes. The goal is not a perfect arm; it is a camper who can name which part failed and change one thing to fix it.",
+                steps: [
+                    { name: "Notice", what: "I check fine-motor comfort and whether campers understand that a flat strip bends but a rolled strip holds. I watch who grabs the tape first and who waits.", campers: "Roll one test strip and press it. Tell me which one feels stiffer.", signal: "Camper feels the difference and says “rolled is stiffer” before we build." },
+                    { name: "Chunk",  what: "I split the build into arm segments → joints → gripper → pull-string → test grab. Each chunk is a 10-minute build with a real part in hand.", campers: "Finish one segment, test it, then ask for the next.", signal: "Camper names the next part without me." },
+                    { name: "Model",  what: "I build one arm in front of them, narrating every choice: why I roll the strip, where I tape the joint, how loose the hinge should be.", campers: "Watch, then point to one choice I made and say why.", signal: "Camper points to a decision and explains it." },
+                    { name: "Coach",  what: "They build; when the gripper drops the object, I ask “is it the joint, the string, or the angle?” instead of taking the arm and fixing it.", campers: "Test the grab, name one suspect part, try a fix.", signal: "Camper retries without handing the arm to me." },
+                    { name: "Remix",  what: "If it will not grab, we change one variable only: joint tightness, string length, gripper angle, or arm length.", campers: "Change one thing, re-test, and say what changed.", signal: "Camper changes one variable on their own and re-tests." },
+                    { name: "Show",   what: "Each camper picks up a target object — a paper ball, a block, a marshmallow — and explains the fix that made it work.", campers: "Demo the grab and explain one fix in their own words.", signal: "Camper can explain cause and effect out loud." }
+                ]
+            },
+            scope: {
+                intro: "DIY telescope (convex + concave lens) — ages 10–15, pairs, 60 minutes. Safety first: no sun, ever. The goal is a camper who can focus on a target and explain which way they moved the lens.",
+                steps: [
+                    { name: "Notice", what: "Safety first. I show the two lenses, name convex and concave, and make every camper say the no-sun rule back to me before touching a lens. Then I check who can tell the lenses apart by feel.", campers: "Sort the lenses into “thicker in the middle” and “thinner in the middle,” and repeat the no-sun rule.", signal: "Camper repeats the no-sun rule and sorts both lenses correctly." },
+                    { name: "Chunk",  what: "I split it into: hold two lenses → find the clear distance → roll the tube → mount the lenses → adjust and fix. Five chunks, each with a visible result.", campers: "Do one chunk, check the image, then ask for the next.", signal: "Camper can list the chunks in order." },
+                    { name: "Model",  what: "I hold the two lenses in front of a window indoors and slide them until the image sharpens, saying out loud what I see: “closer = blurry, further = sharp.” I never point it at the sun.", campers: "Watch the indoor demo and predict which way the image will move.", signal: "Camper predicts “move it closer / further” before I do it." },
+                    { name: "Coach",  what: "
