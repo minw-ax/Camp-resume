@@ -1190,4 +1190,75 @@
         }
 
         tlNodes.forEach(function(n, idx) { n.addEventListener("click", function() { stopAuto(); applyTL(idx); }); });
-        if (document.getElementById("tlReplay")) document.getElementById("tlReplay").addEventListener("click", start
+        if (document.getElementById("tlReplay")) document.getElementById("tlReplay").addEventListener("click", startAuto);
+
+        if ("IntersectionObserver" in window && tlStage) {
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting && !hasStarted) {
+                        hasStarted = true;
+                        tlStage.classList.add("in-view", "lamp-on");
+                        setTimeout(function() { tlStage.classList.add("curtain-open"); }, 300);
+                        setTimeout(function() { startAuto(); }, 1200);
+                    }
+                });
+            }, { threshold: 0.3 });
+            observer.observe(tlStage);
+        } else {
+            if(tlStage) tlStage.classList.add("in-view", "lamp-on", "curtain-open");
+            startAuto();
+        }
+
+        function makeDraggable(el) {
+            if (!el) return;
+            var dragging = false, offX = 0, offY = 0;
+            el.addEventListener("mousedown", function(e) {
+                if (!el.classList.contains("visible")) return;
+                dragging = true;
+                var rect = tlStage.getBoundingClientRect();
+                offX = e.clientX - rect.left - el.offsetLeft;
+                offY = e.clientY - rect.top - el.offsetTop;
+                el.style.zIndex = 20;
+                if (e.cancelable) e.preventDefault();
+            });
+            document.addEventListener("mousemove", function(e) {
+                if (!dragging) return;
+                var rect = tlStage.getBoundingClientRect();
+                var x = e.clientX - rect.left - offX;
+                var y = e.clientY - rect.top - offY;
+                x = Math.max(8, Math.min(rect.width - el.offsetWidth - 8, x));
+                y = Math.max(8, Math.min(rect.height - el.offsetHeight - 80, y));
+                el.style.left = x + "px"; el.style.top = y + "px";
+            });
+            document.addEventListener("mouseup", function() { dragging = false; el.style.zIndex = 3; });
+        }
+        makeDraggable(tlPupA); makeDraggable(tlPupB);
+
+        // ===== 6. 滚动入场动画 =====
+        if ("IntersectionObserver" in window) {
+            var revealObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) { entry.target.classList.add("in"); revealObserver.unobserve(entry.target); }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+            document.querySelectorAll(".reveal").forEach(function(el) { revealObserver.observe(el); });
+        } else {
+            document.querySelectorAll(".reveal").forEach(function(el) { el.classList.add("in"); });
+        }
+
+        // ===== 7. 初始化 =====
+        if (document.getElementById("consentToggle")) {
+            document.getElementById("consentToggle").addEventListener("click", function() {
+                document.getElementById("consentNote").classList.toggle("open");
+            });
+        }
+        if (document.getElementById("deviceHintClose")) {
+            document.getElementById("deviceHintClose").addEventListener("click", function() {
+                document.getElementById("deviceHint").classList.add("hidden");
+            });
+        }
+
+        renderWall("all");
+    </script>
+</body>
+</html>
