@@ -46,7 +46,7 @@
         ::-webkit-scrollbar-thumb { background: #9CB8A9; border-radius: 6px; border: 3px solid var(--bg-color); }
         ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 
-        a, button, .tag, .filter-btn, .polaroid, .photo-card, .film-frame, .lb-nav, .lb-close, .cert-link, .cert-modal-close, .consent-toggle, .honor-cert-card, .device-hint-close {
+        a, button, .tag, .filter-btn, .case-tab, .polaroid, .photo-card, .film-frame, .lb-nav, .lb-close, .cert-link, .cert-modal-close, .consent-toggle, .honor-cert-card, .device-hint-close, .play-node, .proof-card {
             cursor: pointer;
         }
 
@@ -212,7 +212,6 @@
             text-transform: uppercase;
         }
 
-        /* 可用性信息条 */
         .availability-line {
             display: inline-block;
             margin: 0 auto 22px;
@@ -248,7 +247,6 @@
             color: #1E4035;
         }
 
-        /* ===== header 底部的小朋友牵手装饰 ===== */
         .kids-lineup {
             margin-top: 32px;
             line-height: 0;
@@ -267,11 +265,9 @@
         }
         .kids-lineup img:hover { transform: translateY(-4px) scale(1.02); }
 
-        /* 照片墙下方的变体 */
         .kids-lineup--inline { margin: 10px auto 26px; }
         .kids-lineup--inline img { max-width: 460px; opacity: .92; }
 
-        /* ===== 头部入场动画 ===== */
         @keyframes riseIn {
             from { opacity: 0; transform: translateY(26px); }
             to   { opacity: 1; transform: translateY(0); }
@@ -283,7 +279,7 @@
         .availability-line  { animation: riseIn .85s .40s backwards cubic-bezier(.2,.7,.3,1); }
         .keywords           { animation: riseIn .85s .48s backwards cubic-bezier(.2,.7,.3,1); }
 
-        /* ===== 全宽通栏滚动横幅（页面最顶部） ===== */
+        /* ===== 全宽通栏滚动横幅 ===== */
         .marquee-band {
             position: relative;
             overflow: hidden;
@@ -389,12 +385,19 @@
             transform: rotate(-1deg);
         }
 
+        .section-sub {
+            color: #5C7A6C;
+            font-size: 0.95em;
+            margin-top: -18px;
+            margin-bottom: 24px;
+            max-width: 680px;
+        }
+
         .exp-item { margin-bottom: 25px; }
         .exp-title { font-weight: 700; font-size: 1.1em; display: flex; justify-content: space-between; align-items: baseline; }
         .exp-title span { font-weight: 400; color: var(--text-light); font-size: 0.9em; }
         .exp-location { font-style: italic; color: var(--text-light); margin-bottom: 8px; font-size: 0.9em; }
 
-        /* 年龄段/组规模标签 */
         .exp-meta {
             display: inline-block;
             font-size: 0.78em;
@@ -408,7 +411,6 @@
             border: 1px solid #D8E7DE;
         }
 
-        /* 公司/机构标签 */
         .exp-company {
             display: inline-block;
             font-size: 0.78em;
@@ -437,7 +439,6 @@
         }
         .highlight-box h3 { color: var(--primary); margin-bottom: 12px; font-size: 1.15em; display: flex; align-items: center; gap: 8px; }
 
-        /* ===== CPR 证书按钮 ===== */
         .cert-link {
             display: inline-block;
             margin-left: 6px;
@@ -479,7 +480,6 @@
         }
         .honors-list li strong { color: var(--primary); }
 
-        /* ===== 荣誉证书缩略图卡片 ===== */
         .honor-cert-card {
             display: flex;
             align-items: center;
@@ -568,7 +568,6 @@
         }
         .photo-card:hover .caption { opacity: 1; transform: translateY(0); }
 
-        /* ===== 爱心拍立得墙 ===== */
         .heart-gallery-container {
             position: relative; width: 100%; height: 480px; max-width: 800px; margin: 0 auto 130px;
         }
@@ -591,11 +590,7 @@
             100% { margin-top: 8px; }
         }
 
-        /* ===== 爱心区肖像权说明（可展开小胶囊） ===== */
-        .consent-note {
-            margin-top: 22px;
-            text-align: center;
-        }
+        .consent-note { margin-top: 22px; text-align: center; }
         .consent-toggle {
             display: inline-flex;
             align-items: center;
@@ -650,7 +645,6 @@
         .film-frame img { width: 280px; height: 190px; object-fit: cover; display: block; filter: sepia(10%) contrast(105%); }
         @keyframes scrollFilm { 100% { transform: translateX(-50%); } }
 
-        /* ===== 摄影作品集 - 肖像权说明 ===== */
         .portfolio-note {
             display: flex;
             align-items: flex-start;
@@ -700,7 +694,7 @@
 
         footer { text-align: center; padding: 20px; color: var(--text-light); font-size: 0.9em; }
 
-        /* ===== 常驻三大品质徽章：手账贴纸风 ===== */
+        /* ===== 常驻三大品质徽章 ===== */
         .quality-rail {
             position: fixed;
             left: 26px;
@@ -770,7 +764,7 @@
             to   { opacity: 1; transform: translateX(0) rotate(var(--rot, 0deg)); }
         }
 
-        /* ===== CPR 证书弹窗 ===== */
+        /* ===== 弹窗通用（CPR + 文档） ===== */
         .cert-modal {
             position: fixed; inset: 0;
             z-index: 1100;
@@ -797,6 +791,7 @@
             border: 1px solid rgba(255,255,255,0.9);
             animation: certIn .35s cubic-bezier(.175,.885,.32,1.275);
         }
+        .cert-modal-inner.wide { max-width: 640px; }
         @keyframes certIn {
             from { opacity: 0; transform: scale(0.92) translateY(10px); }
             to   { opacity: 1; transform: scale(1) translateY(0); }
@@ -852,6 +847,402 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
 
+        /* 文档弹窗内容排版 */
+        .doc-body { font-size: 0.9em; color: #3C4F46; line-height: 1.65; }
+        .doc-body h4 {
+            font-family: 'Lora', serif;
+            color: var(--primary);
+            font-size: 1em;
+            margin: 16px 0 6px;
+        }
+        .doc-body h4:first-child { margin-top: 0; }
+        .doc-body p { margin-bottom: 8px; }
+        .doc-body table { width: 100%; border-collapse: collapse; font-size: 0.92em; margin: 8px 0 14px; }
+        .doc-body th, .doc-body td { border: 1px solid #E3EDE7; padding: 7px 9px; text-align: left; vertical-align: top; }
+        .doc-body th { background: #F1F7F3; color: var(--primary); font-weight: 700; font-size: 0.9em; }
+        .doc-body ul { padding-left: 18px; margin: 6px 0 12px; }
+        .doc-body ul li { margin-bottom: 4px; }
+        .doc-tag {
+            display: inline-block;
+            font-size: 0.72em;
+            font-weight: 700;
+            color: #8A6D3B;
+            background: #FDF8EC;
+            border: 1px solid #EDE2C8;
+            border-radius: 999px;
+            padding: 2px 9px;
+            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== 定位句 ===== */
+        .positioning {
+            margin: 22px auto 0;
+            max-width: 720px;
+            background: #FFFDF6;
+            border: 1.5px solid #EADFC8;
+            border-left: 5px solid #D4A373;
+            border-radius: 14px;
+            padding: 16px 22px;
+            font-family: 'Lora', serif;
+            font-size: 1.02em;
+            color: #4A6B5D;
+            text-align: left;
+            line-height: 1.55;
+            box-shadow: 0 6px 18px rgba(46,92,78,0.06);
+        }
+        .positioning strong { color: var(--primary); }
+
+        /* ===== 教学闭环：案例切换 ===== */
+        .case-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+        .case-tab {
+            background: #fff; border: 1.5px solid #DDE7E1; color: var(--primary);
+            padding: 7px 18px; border-radius: 24px; font-size: 0.88em; font-weight: 600;
+            cursor: pointer; transition: all 0.25s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            font-family: inherit;
+        }
+        .case-tab:hover { border-color: var(--primary); background: #F4F8F6; }
+        .case-tab.active {
+            background: var(--primary); border-color: var(--primary); color: #fff;
+            box-shadow: 0 4px 10px rgba(46, 92, 78, 0.25);
+        }
+        .case-intro {
+            font-size: 0.9em;
+            color: #5C7A6C;
+            font-style: italic;
+            margin: 4px 0 20px;
+            min-height: 1.5em;
+        }
+
+        .loop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+        .loop-step {
+            position: relative;
+            background: #F8FBF9;
+            border: 1px solid #DCE8E2;
+            border-radius: 14px;
+            padding: 22px 18px 16px;
+            overflow: hidden;
+            opacity: .35;
+            transform: translateY(12px);
+            transition: opacity .6s ease, transform .6s ease, border-color .6s ease, box-shadow .6s ease;
+        }
+        .loop-step::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #6FAE90, #2E5C4E);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform .7s cubic-bezier(.2,.7,.3,1);
+        }
+        .loop-step.active {
+            opacity: 1;
+            transform: none;
+            border-color: #BFD6C8;
+            box-shadow: 0 8px 20px rgba(46,92,78,.08);
+        }
+        .loop-step.active::before { transform: scaleX(1); }
+
+        .loop-num {
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid #BFD6C8;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; color: #2E5C4E; font-size: .9em;
+            transition: all .4s ease;
+        }
+        .loop-step.active .loop-num {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            transform: scale(1.06);
+        }
+        .loop-step h4 {
+            font-family: 'Lora', serif;
+            color: var(--primary);
+            font-size: 1.05em;
+            margin: 10px 0 10px;
+            line-height: 1.3;
+        }
+        .loop-line {
+            font-size: 0.82em;
+            color: #4C6659;
+            line-height: 1.5;
+            margin-bottom: 9px;
+        }
+        .loop-line b {
+            display: block;
+            color: #2E5C4E;
+            font-size: 0.78em;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .loop-signal {
+            font-size: 0.78em;
+            color: #7A5C2E;
+            background: #FDF8EC;
+            border: 1px solid #EDE2C8;
+            border-radius: 8px;
+            padding: 7px 10px;
+            line-height: 1.45;
+        }
+
+        /* Before / After */
+        .ba-wrap {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 14px;
+            align-items: stretch;
+            margin-top: 26px;
+        }
+        .ba-card {
+            border-radius: 12px;
+            padding: 16px 18px;
+            font-size: 0.9em;
+            line-height: 1.55;
+        }
+        .ba-card.before { background: #FDF7F6; border: 1px solid #EFD9D4; border-left: 5px solid #C9A6A0; }
+        .ba-card.after  { background: #F4FAF6; border: 1px solid #D5E8DC; border-left: 5px solid var(--primary); }
+        .ba-card b {
+            display: block;
+            font-size: 0.78em;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .ba-card.before b { color: #A9766E; }
+        .ba-card.after b  { color: var(--primary); }
+        .ba-card .quote {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-size: 1.08em;
+            color: #3C4F46;
+        }
+        .ba-arrow {
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5em; color: #9CB8A9;
+        }
+
+        .plan-cta { margin-top: 20px; text-align: center; }
+
+        /* ===== 话剧板块：舞台 ===== */
+        .stage-wrap {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #141C18;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 26px;
+            box-shadow: inset 0 0 60px rgba(0,0,0,.85), 0 12px 30px rgba(0,0,0,.15);
+        }
+        .stage-glow {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 50% 15%, rgba(255,214,150,.45), rgba(255,214,150,0) 62%);
+            opacity: 0;
+            transition: opacity 1.4s ease .5s;
+            pointer-events: none;
+        }
+        .stage-wrap.open .stage-glow { opacity: 1; }
+
+        .stage-curtain {
+            position: absolute; top: 0; bottom: 0; width: 51%;
+            z-index: 3;
+            background: repeating-linear-gradient(90deg, #5A1420 0 16px, #7A1D2C 16px 32px, #4C101A 32px 48px);
+            box-shadow: 0 0 34px rgba(0,0,0,.7);
+            transition: transform 1.5s cubic-bezier(.62,.04,.2,1);
+            will-change: transform;
+        }
+        .stage-curtain.left { left: 0; }
+        .stage-curtain.right { right: 0; }
+        .stage-wrap.open .stage-curtain.left  { transform: translateX(-101%); }
+        .stage-wrap.open .stage-curtain.right { transform: translateX(101%); }
+
+        .stage-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #F3E9D8;
+            padding: 34px 24px;
+            max-width: 620px;
+        }
+        .stage-content .sc-eyebrow {
+            font-size: 0.74em;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+            color: #D4A373;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .stage-content h3 {
+            font-family: 'Lora', serif;
+            font-size: 1.55em;
+            line-height: 1.3;
+            margin-bottom: 10px;
+            color: #FFF8EC;
+        }
+        .stage-content p {
+            font-size: 0.9em;
+            color: #C9D8CE;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .stage-facts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        .stage-facts span {
+            font-size: 0.74em;
+            font-weight: 600;
+            color: #F3E9D8;
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 999px;
+            padding: 4px 12px;
+            letter-spacing: .3px;
+        }
+
+        /* 话剧时间线 */
+        .play-timeline { display: flex; gap: 8px; margin: 0 0 16px; }
+        .play-node {
+            flex: 1;
+            background: #fff;
+            border: 1.5px solid #DDE7E1;
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+            font-size: 0.85em;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all .25s ease;
+            font-family: inherit;
+            line-height: 1.3;
+        }
+        .play-node .pn-index {
+            display: block;
+            font-size: 0.72em;
+            color: #9CB8A9;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            margin-bottom: 3px;
+        }
+        .play-node:hover { border-color: var(--primary); background: #F4F8F6; }
+        .play-node.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 6px 16px rgba(46,92,78,.25);
+        }
+        .play-node.active .pn-index { color: rgba(255,255,255,.72); }
+
+        .play-panel {
+            background: #F8FBF9;
+            border: 1px solid #DCE8E2;
+            border-left: 5px solid var(--primary);
+            border-radius: 14px;
+            padding: 22px 24px;
+            min-height: 190px;
+            animation: panelIn .35s ease;
+        }
+        @keyframes panelIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: none; }
+        }
+        .play-panel h4 {
+            font-family: 'Lora', serif;
+            color: var(--primary);
+            font-size: 1.1em;
+            margin-bottom: 12px;
+        }
+        .pp-row { margin-bottom: 11px; font-size: 0.88em; line-height: 1.6; color: #3C4F46; }
+        .pp-row b {
+            display: block;
+            font-size: 0.76em;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            color: #6E8C7D;
+            margin-bottom: 2px;
+        }
+        .pp-row.proof b { color: #8A6D3B; }
+        .pp-row.proof { color: #7A5C2E; }
+
+        /* Cue sheet */
+        .cue-wrap { margin-top: 26px; }
+        .cue-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .cue-head h4 {
+            font-family: 'Lora', serif;
+            color: var(--primary);
+            font-size: 1.05em;
+        }
+        .cue-head span { font-size: 0.76em; color: var(--text-light); }
+        .cue-table { width: 100%; border-collapse: collapse; font-size: 0.85em; }
+        .cue-table th {
+            text-align: left;
+            color: var(--primary);
+            font-size: 0.82em;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            padding: 8px 10px;
+            border-bottom: 2px solid #DCE8E2;
+            white-space: nowrap;
+        }
+        .cue-table td {
+            padding: 9px 10px;
+            border-bottom: 1px solid #EDF3EF;
+            color: #445;
+            transition: background .35s ease;
+        }
+        .cue-table td:first-child { font-weight: 700; color: #2E5C4E; white-space: nowrap; }
+        .cue-table tr.cue-active td { background: #EAF2ED; }
+
+        /* 证据卡 */
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 26px;
+        }
+        .proof-card {
+            background: #fff;
+            border: 1px dashed #BFD6C8;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all .25s ease;
+            text-align: left;
+            font-family: inherit;
+            padding: 0;
+        }
+        .proof-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(46,92,78,.12);
+            border-style: solid;
+        }
+        .proof-thumb {
+            height: 104px;
+            background: #E8F0EC;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9em;
+            overflow: hidden;
+        }
+        .proof-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .proof-meta { padding: 10px 12px 12px; }
+        .proof-meta strong { display: block; font-size: 0.84em; color: var(--primary); line-height: 1.35; }
+        .proof-meta span { font-size: 0.73em; color: var(--text-light); }
+
         /* ===== 滚动入场动画 ===== */
         .reveal {
             opacity: 0;
@@ -877,6 +1268,11 @@
             .q-main { font-size: 0.72em; }
             .q-sub { display: none; }
             body { padding-bottom: 80px; }
+        }
+
+        @media (max-width: 860px) {
+            .loop-grid { grid-template-columns: repeat(2, 1fr); }
+            .proof-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 768px) {
@@ -924,11 +1320,30 @@
 
             .exp-company { margin-left: 0; }
 
-            /* 小朋友牵手图：移动端 */
             .kids-lineup { margin-top: 22px; }
             .kids-lineup img { max-width: 100%; }
             .kids-lineup--inline { margin: 6px auto 20px; }
             .kids-lineup--inline img { max-width: 100%; }
+
+            /* 新板块移动端 */
+            .positioning { font-size: 0.95em; padding: 14px 16px; }
+            .loop-grid { grid-template-columns: 1fr; gap: 12px; }
+            .loop-step { padding: 18px 16px 14px; }
+            .ba-wrap { grid-template-columns: 1fr; }
+            .ba-arrow { transform: rotate(90deg); font-size: 1.2em; }
+            .play-timeline { flex-wrap: wrap; }
+            .play-node { flex: 1 1 calc(50% - 8px); }
+            .play-panel { padding: 18px; }
+            .proof-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .proof-thumb { height: 84px; font-size: 1.5em; }
+            .cue-table { font-size: 0.76em; }
+            .cue-table th, .cue-table td { padding: 7px 6px; }
+            .stage-content h3 { font-size: 1.25em; }
+            .stage-content { padding: 26px 18px; }
+        }
+
+        @media (max-width: 420px) {
+            .proof-grid { grid-template-columns: 1fr; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -937,6 +1352,10 @@
             .photo-wrapper::before, header::before, header::after { animation: none !important; }
             .photo-wrapper, header > p, h1, .subtitle, .availability-line, .keywords,
             .quality-sticker, .cert-modal-inner, .kids-lineup { animation: none !important; }
+            .stage-curtain { transition: none !important; }
+            .loop-step { opacity: 1 !important; transform: none !important; }
+            .loop-step::before { transform: scaleX(1) !important; }
+            .cue-table tr.cue-active td { background: #EAF2ED; }
         }
     </style>
 </head>
@@ -948,7 +1367,7 @@
         <button type="button" class="device-hint-close" id="deviceHintClose" aria-label="Dismiss">&times;</button>
     </div>
 
-    <!-- ===== 全宽通栏滚动横幅：核心理念（页面最顶部） ===== -->
+    <!-- ===== 全宽通栏滚动横幅 ===== -->
     <div class="marquee-band" aria-label="My core philosophy as a counselor">
         <div class="marquee-track">
             <div class="marquee-group">
@@ -989,32 +1408,73 @@
             <h1>Sihan Wu (Sabrina)</h1>
             <div class="subtitle">Camp Counselor | Youth Development · Outdoor &amp; Creative Activities</div>
 
-            <p class="availability-line">Available June 1 – August 25, 2027 · Age 21 </p>
+            <p class="availability-line">Available June 1 – August 20, 2027 · Age 21</p>
 
             <div class="keywords">
                 <span class="tag">🌱 ENFP</span>
                 <span class="tag">🧸 Child-friendly</span>
                 <span class="tag">🎯 Coachable</span>
-                <span class="tag">🎨 Creative & imaginative</span>
-                <span class="tag">🏕️ Sports & Outdoor Enthusiast</span>
-                <span class="tag">📸 Photography & Music</span>
-                <span class="tag">🗺️ Independent traveler(30+ cities)</span>
+                <span class="tag">🎨 Creative &amp; imaginative</span>
+                <span class="tag">🏕️ Sports &amp; Outdoor Enthusiast</span>
+                <span class="tag">📸 Photography &amp; Music</span>
+                <span class="tag">🗺️ Independent traveler (30+ cities)</span>
             </div>
 
-            <!-- ===== 小朋友牵手装饰（页头底部） ===== -->
             <div class="kids-lineup">
                 <img src="kids-lineup.png" alt="Campers of different skin tones and hair colors holding hands" loading="lazy">
             </div>
         </header>
 
+        <!-- ================= About Me ================= -->
         <section>
             <h2>About Me</h2>
             <p>I’m a sophomore studying Computer Science at Xiangtan University. My passion lives outdoors. I’ve been a camp counselor for two summers, solo-traveled to 30+ cities, and climbed multiple high-altitude peaks. As an ENFP, I’m all about bringing high energy, building tight-knit groups, and having a radar for the quiet kid who might feel left out. I love blending outdoor survival skills, youth leadership, photography, and music to create a space where campers can genuinely grow. I tend to be patient and consistent rather than loud, and I’m at my best with kids who need a steady adult in their corner.
             <br><br>
             Follow my everyday moments on Instagram: <strong>@Sabrinao3o_5353</strong></p>
+
+            <div class="positioning">
+                <strong>I don’t just list skills.</strong> I turn them into teachable progressions, camper-led projects, and visible wins — so a child leaves able to say <em>“I made it, I fixed it, and I can explain how.”</em>
+            </div>
         </section>
 
-        <!-- Camp & Youth Leadership -->
+        <!-- ================= NEW: How I Teach a Skill ================= -->
+        <section id="skillLoop">
+            <h2>How I Teach a Skill — End to End</h2>
+            <p class="section-sub">
+                Most counselors can run an activity. I design the learning arc: I break a skill into wins a child can finish,
+                coach the failure instead of taking over, and get every camper to a visible result they can explain.
+                Pick a case below — the six steps stay the same, the content changes.
+            </p>
+
+            <div class="case-tabs" id="caseTabs">
+                <button type="button" class="case-tab active" data-case="car">🔧 Bottle Car</button>
+                <button type="button" class="case-tab" data-case="camera">📷 Pinhole Camera</button>
+                <button type="button" class="case-tab" data-case="uke">🎸 Ukulele</button>
+                <button type="button" class="case-tab" data-case="play">🎭 Camp Play</button>
+            </div>
+
+            <p class="case-intro" id="caseIntro"></p>
+
+            <div class="loop-grid" id="loopGrid"><!-- JS 渲染 --></div>
+
+            <div class="ba-wrap">
+                <div class="ba-card before">
+                    <b>Before the session</b>
+                    <span class="quote">“I can’t do it. You do it.”</span>
+                </div>
+                <div class="ba-arrow" aria-hidden="true">→</div>
+                <div class="ba-card after">
+                    <b>After the session</b>
+                    <span class="quote">“I made it, I fixed it, and I can explain how.”</span>
+                </div>
+            </div>
+
+            <div class="plan-cta">
+                <button type="button" class="cert-link" data-doc="teachingPlan">📄 See my one-page teaching plan</button>
+            </div>
+        </section>
+
+        <!-- ================= Camp & Youth Leadership ================= -->
         <section>
             <h2>Camp &amp; Youth Leadership</h2>
             <div class="exp-item">
@@ -1038,13 +1498,142 @@
                 </div>
                 <ul>
                     <li>Ran daily hands-on activities — bottle cars, pinhole cameras, and small crafts like tie-dye and leaf printing — plus beginner music on ukulele, guzheng, and steel tongue drum / elephant-foot drum.</li>
-                    <li>When a build failed, I turned it into a "why didn't it work?" moment and helped campers troubleshoot and try again instead of stepping in. I also moved the group through a progression: park walks → climbing wall → low-elevation hikes → camping.</li>
+                    <li>Designed and delivered end-to-end skill progressions — task chunking, live modeling, failure coaching, and a camper-led showcase — so campers could debug and retry on their own instead of waiting for an adult.</li>
+                    <li>When a build failed, I turned it into a “why didn’t it work?” moment and helped campers troubleshoot and try again instead of stepping in. I also moved the group through a progression: park walks → climbing wall → low-elevation hikes → camping.</li>
                     <li>Handled gear checks, group pacing, weather calls, and stayed calm when plans changed.</li>
                 </ul>
             </div>
         </section>
 
-        <!-- 心形带娃照片墙 -->
+        <!-- ================= NEW: Signature Project ================= -->
+        <section id="signatureProject">
+            <h2>Signature Project — From Script to Stage</h2>
+            <p class="section-sub">
+                A complete camp play, built in five days: adapted script, casting, rehearsals, PPT backgrounds,
+                background music, lighting cues, and a full performance with an audience. Every camper had a visible role —
+                on stage or backstage.
+            </p>
+
+            <!-- 舞台（滚动进入后幕布拉开） -->
+            <div class="stage-wrap" id="stageWrap">
+                <div class="stage-curtain left"></div>
+                <div class="stage-curtain right"></div>
+                <div class="stage-glow"></div>
+                <div class="stage-content">
+                    <div class="sc-eyebrow">Signature Project · 5 Days</div>
+                    <!-- TODO: 换成你真实的剧目名/来源 -->
+                    <h3>“The Lost Lantern” — an adapted folk tale</h3>
+                    <p>A 20-minute play written down from a longer story so that eight campers could each carry a scene,
+                       and four more could run the tech desk: PPT, music, and lights.</p>
+                    <div class="stage-facts">
+                        <span>🎭 8 cast</span>
+                        <span>🎛️ 4 tech crew</span>
+                        <span>⏱️ 20 min runtime</span>
+                        <span>📅 5 rehearsal days</span>
+                        <span>💡 6 lighting cues</span>
+                        <span>🎵 5 music cues</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 时间线 -->
+            <div class="play-timeline" id="playTimeline" role="tablist" aria-label="Play production stages">
+                <button type="button" class="play-node active" data-stage="adapt" role="tab" aria-selected="true">
+                    <span class="pn-index">01</span>Adapt
+                </button>
+                <button type="button" class="play-node" data-stage="cast" role="tab" aria-selected="false">
+                    <span class="pn-index">02</span>Cast
+                </button>
+                <button type="button" class="play-node" data-stage="rehearse" role="tab" aria-selected="false">
+                    <span class="pn-index">03</span>Rehearse
+                </button>
+                <button type="button" class="play-node" data-stage="tech" role="tab" aria-selected="false">
+                    <span class="pn-index">04</span>Tech
+                </button>
+                <button type="button" class="play-node" data-stage="show" role="tab" aria-selected="false">
+                    <span class="pn-index">05</span>Show
+                </button>
+            </div>
+
+            <div class="play-panel" id="playPanel" role="tabpanel"><!-- JS 渲染 --></div>
+
+            <!-- Cue Sheet -->
+            <div class="cue-wrap">
+                <div class="cue-head">
+                    <h4>🎛️ Cue Sheet — what the tech crew actually runs</h4>
+                    <span>hover to pause · the highlight follows the show</span>
+                </div>
+                <table class="cue-table" id="cueTable">
+                    <thead>
+                        <tr>
+                            <th>Cue</th>
+                            <th>Moment</th>
+                            <th>PPT</th>
+                            <th>Music / SFX</th>
+                            <th>Lights</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- TODO: 换成你真实的 cue -->
+                        <tr><td>Cue 1</td><td>House open</td><td>Slide 1 — title</td><td>“Warm intro” fade in</td><td>Warm wash</td></tr>
+                        <tr><td>Cue 2</td><td>Scene 1 start</td><td>Slide 2 — village</td><td>Music out</td><td>Stage left</td></tr>
+                        <tr><td>Cue 3</td><td>Scene 2</td><td>Slide 4 — forest</td><td>“Travel” low</td><td>Blue wash</td></tr>
+                        <tr><td>Cue 4</td><td>Storm scene</td><td>Slide 6 — storm</td><td>Thunder SFX</td><td>Flicker</td></tr>
+                        <tr><td>Cue 5</td><td>Finale</td><td>Slide 8 — lantern</td><td>“Finale” up</td><td>Full warm</td></tr>
+                        <tr><td>Cue 6</td><td>Curtain call</td><td>Slide 9 — credits</td><td>Music out</td><td>Audience up</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 证据卡 -->
+            <div class="proof-grid">
+                <button type="button" class="proof-card" data-doc="script">
+                    <div class="proof-thumb">📜</div>
+                    <div class="proof-meta">
+                        <strong>Adapted script &amp; scene list</strong>
+                        <span>9 scenes cut down to 6 · every role has a line or a cue</span>
+                    </div>
+                </button>
+                <button type="button" class="proof-card" data-doc="schedule">
+                    <div class="proof-thumb">🗓️</div>
+                    <div class="proof-meta">
+                        <strong>5-day rehearsal schedule</strong>
+                        <span>One deliverable per day, one note per run</span>
+                    </div>
+                </button>
+                <button type="button" class="proof-card" data-doc="bgm">
+                    <div class="proof-thumb">🎵</div>
+                    <div class="proof-meta">
+                        <strong>BGM &amp; SFX list</strong>
+                        <span>5 music cues + 1 sound effect, all camper-triggered</span>
+                    </div>
+                </button>
+                <button type="button" class="proof-card" data-doc="cue">
+                    <div class="proof-thumb">💡</div>
+                    <div class="proof-meta">
+                        <strong>Lighting &amp; sound cue sheet</strong>
+                        <span>The same sheet the campers ran on show day</span>
+                    </div>
+                </button>
+                <!-- TODO: 换成真实的 PPT 截图和演出照片 -->
+                <button type="button" class="proof-card" data-lightbox="portfolio3.jpg|PPT background slide (placeholder)">
+                    <div class="proof-thumb"><img src="portfolio3.jpg" alt="PPT background slide" loading="lazy"></div>
+                    <div class="proof-meta">
+                        <strong>PPT background slides</strong>
+                        <span>Drawn and assembled with the campers</span>
+                    </div>
+                </button>
+                <button type="button" class="proof-card" data-lightbox="portfolio5.jpg|Show day (placeholder)">
+                    <div class="proof-thumb"><img src="portfolio5.jpg" alt="Show day photo" loading="lazy"></div>
+                    <div class="proof-meta">
+                        <strong>Show day</strong>
+                        <span>Full run with lights, sound, and an audience</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= Highlight Moments ================= -->
         <section>
             <h2>Highlight Moments with Campers</h2>
             <p style="margin-bottom: 25px; color: #666; text-align: center;">Building connections, one small moment at a time.</p>
@@ -1076,12 +1665,10 @@
                 </div>
             </div>
 
-            <!-- ===== 小朋友牵手装饰（照片墙下方） ===== -->
             <div class="kids-lineup kids-lineup--inline">
                 <img src="kids-lineup.png" alt="Campers of different skin tones and hair colors holding hands" loading="lazy">
             </div>
 
-            <!-- 可展开的肖像权说明 -->
             <div class="consent-note" id="consentNote">
                 <button type="button" class="consent-toggle" id="consentToggle" aria-expanded="false" aria-controls="consentBody">
                     <span aria-hidden="true">🛡️</span>
@@ -1094,7 +1681,7 @@
             </div>
         </section>
 
-        <!-- Outdoor & Skills -->
+        <!-- ================= Outdoor & Skills ================= -->
         <section>
             <h2>Outdoor &amp; Skills</h2>
 
@@ -1136,7 +1723,7 @@
             <div class="dynamic-grid" id="photoWall"></div>
         </section>
 
-        <!-- Honors & Leadership -->
+        <!-- ================= Honors & Leadership ================= -->
         <section>
             <h2>Honors &amp; Leadership</h2>
             <ul class="honors-list">
@@ -1152,7 +1739,6 @@
                 <li><strong>Ranked Top 30%</strong> in Comprehensive Evaluation, Freshman Year</li>
             </ul>
 
-            <!-- 荣誉证书缩略图 -->
             <div class="honor-cert-card" id="honorCertCard" role="button" tabindex="0" aria-label="View honors and awards certificate collection">
                 <div class="hc-img">
                     <img src="honor-certificates.jpg" alt="Partial collection of honors and awards certificates">
@@ -1164,7 +1750,7 @@
             </div>
         </section>
 
-        <!-- Photography Portfolio -->
+        <!-- ================= Photography Portfolio ================= -->
         <section>
             <h2>Photography Portfolio</h2>
             <p style="margin-bottom: 18px; color: #666;">A collection of candid moments — from genuine smiles of children to atmospheric landscapes. (Hover to pause)</p>
@@ -1220,7 +1806,7 @@
         </footer>
     </div>
 
-    <!-- ===== 常驻三大品质徽章：手账贴纸风 ===== -->
+    <!-- ===== 常驻三大品质徽章 ===== -->
     <aside class="quality-rail" aria-label="My three core qualities as a camp counselor">
         <div class="quality-sticker">
             <span class="q-icon" aria-hidden="true">⚡</span>
@@ -1262,6 +1848,21 @@
         </div>
     </div>
 
+    <!-- ===== 文档弹窗（教学计划 / 剧本 / 日程 / BGM / Cue Sheet） ===== -->
+    <div class="cert-modal" id="docModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
+        <div class="cert-modal-inner wide">
+            <button type="button" class="cert-modal-close" id="docClose" aria-label="Close">&times;</button>
+            <div class="cert-modal-head">
+                <span class="cert-modal-icon" aria-hidden="true" id="docIcon">📄</span>
+                <div>
+                    <h3 id="docModalTitle">Document</h3>
+                    <p id="docModalSub"></p>
+                </div>
+            </div>
+            <div class="doc-body" id="docBody"></div>
+        </div>
+    </div>
+
     <!-- 灯箱 -->
     <div class="lightbox" id="lightbox">
         <div class="lightbox-inner">
@@ -1298,227 +1899,4 @@
             { src: "ukulele.jpg",         title: "Ukulele",                  category: "arts" },
             { src: "musicfilm.jpg",       title: "Music Short Film",         category: "arts" },
             { src: "bookbinding.jpg",     title: "Bookbinding",              category: "arts" },
-            { src: "climbing.jpg",        title: "Rock Climbing",            category: "sports" },
-            { src: "guzheng.jpg",         title: "Chinese GuZheng",          category: "arts" },
-            { src: "jungleexplore.jpg",   title: "Jungle Exploration",       category: "outdoor" },
-            { src: "track.jpg",           title: "Track & Field",            category: "sports" },
-            { src: "treeclimbing.jpg",    title: "Tree Climbing",            category: "outdoor" },
-            { src: "basketball.jpg",      title: "Basketball",               category: "sports" },
-            { src: "swimming.jpg",        title: "Swimming",                 category: "sports" },
-            { src: "tiedye.jpg",          title: "Tie-dye & Leaf Printing",  category: "arts" },
-            { src: "archery.jpg",         title: "Archery",                  category: "sports" },
-            { src: "snowmountain.jpg",    title: "Snow Mountains",           category: "outdoor" },
-            { src: "naturephoto.jpg",     title: "Nature Photography",       category: "outdoor" },
-            { src: "jungle.jpg",          title: "Jungle Crash Landing",     category: "outdoor" },
-            { src: "speech.jpg",          title: "Speech",                   category: "arts" },
-            { src: "camping.jpg",         title: "Wilderness Camping",       category: "outdoor" }
-        ];
-
-        /* ========== 荣誉证书（可继续添加多张） ========== */
-        const honorCerts = [
-            { src: "honor-certificates.jpg", title: "Honors & Awards — Certificate Collection (partial)" }
-        ];
-
-        const wall = document.getElementById("photoWall");
-        const filterBar = document.getElementById("filterBar");
-
-        let visiblePhotos = [];
-        let currentIndex = 0;
-
-        function renderWall(filter) {
-            wall.innerHTML = "";
-            const list = filter === "all"
-                ? photos
-                : photos.filter(p => p.category === filter);
-
-            list.forEach((photo, i) => {
-                const card = document.createElement("div");
-                card.className = "photo-card";
-                card.style.animationDelay = (i * 0.05) + "s";
-                card.dataset.index = i;
-
-                card.innerHTML = `
-                    <img src="${photo.src}" alt="${photo.title}" loading="lazy">
-                    <div class="caption">${photo.title}</div>
-                `;
-
-                card.addEventListener("click", () => {
-                    visiblePhotos = list;
-                    openLightbox(i);
-                });
-
-                wall.appendChild(card);
-            });
-        }
-
-        filterBar.addEventListener("click", e => {
-            const btn = e.target.closest(".filter-btn");
-            if (!btn) return;
-
-            filterBar.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-
-            renderWall(btn.dataset.filter);
-        });
-
-        /* ========== 灯箱 ========== */
-        const lightbox = document.getElementById("lightbox");
-        const lbImg = document.getElementById("lbImg");
-        const lbCaption = document.getElementById("lbCaption");
-        const lbCount = document.getElementById("lbCount");
-        const lbClose = document.getElementById("lbClose");
-        const lbPrev = document.getElementById("lbPrev");
-        const lbNext = document.getElementById("lbNext");
-
-        function openLightbox(index) {
-            currentIndex = index;
-            showLightboxPhoto();
-            lightbox.classList.add("show");
-            document.body.style.overflow = "hidden";
-        }
-
-        function showLightboxPhoto() {
-            const photo = visiblePhotos[currentIndex];
-            lbImg.src = photo.src;
-            lbImg.alt = photo.title;
-            lbCaption.textContent = photo.title;
-            lbCount.textContent = `${currentIndex + 1} / ${visiblePhotos.length}`;
-
-            lbImg.style.animation = "none";
-            void lbImg.offsetWidth;
-            lbImg.style.animation = "";
-
-            lbPrev.style.visibility = visiblePhotos.length > 1 ? "visible" : "hidden";
-            lbNext.style.visibility = visiblePhotos.length > 1 ? "visible" : "hidden";
-        }
-
-        function closeLightbox() {
-            lightbox.classList.remove("show");
-            document.body.style.overflow = "";
-        }
-
-        function nextPhoto() {
-            if (!visiblePhotos.length) return;
-            currentIndex = (currentIndex + 1) % visiblePhotos.length;
-            showLightboxPhoto();
-        }
-
-        function prevPhoto() {
-            if (!visiblePhotos.length) return;
-            currentIndex = (currentIndex - 1 + visiblePhotos.length) % visiblePhotos.length;
-            showLightboxPhoto();
-        }
-
-        lbClose.addEventListener("click", closeLightbox);
-        lbNext.addEventListener("click", e => { e.stopPropagation(); nextPhoto(); });
-        lbPrev.addEventListener("click", e => { e.stopPropagation(); prevPhoto(); });
-
-        lightbox.addEventListener("click", e => {
-            if (e.target === lightbox) closeLightbox();
-        });
-
-        /* ========== 荣誉证书点击打开灯箱 ========== */
-        const honorCertCard = document.getElementById("honorCertCard");
-        if (honorCertCard) {
-            const openHonorCerts = () => {
-                visiblePhotos = honorCerts;
-                openLightbox(0);
-            };
-            honorCertCard.addEventListener("click", openHonorCerts);
-            honorCertCard.addEventListener("keydown", e => {
-                if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    openHonorCerts();
-                }
-            });
-        }
-
-        /* ========== CPR 证书弹窗 ========== */
-        const certBtn = document.getElementById("cprCertBtn");
-        const certModal = document.getElementById("certModal");
-        const certClose = document.getElementById("certClose");
-
-        function openCertModal() {
-            certModal.classList.add("show");
-            certModal.setAttribute("aria-hidden", "false");
-            document.body.style.overflow = "hidden";
-        }
-        function closeCertModal() {
-            certModal.classList.remove("show");
-            certModal.setAttribute("aria-hidden", "true");
-            document.body.style.overflow = "";
-        }
-
-        if (certBtn && certModal && certClose) {
-            certBtn.addEventListener("click", openCertModal);
-            certClose.addEventListener("click", closeCertModal);
-            certModal.addEventListener("click", e => {
-                if (e.target === certModal) closeCertModal();
-            });
-        }
-
-        document.addEventListener("keydown", e => {
-            if (e.key === "Escape") {
-                if (certModal.classList.contains("show")) closeCertModal();
-                if (lightbox.classList.contains("show")) closeLightbox();
-            }
-            if (!lightbox.classList.contains("show")) return;
-            if (e.key === "ArrowRight") nextPhoto();
-            if (e.key === "ArrowLeft") prevPhoto();
-        });
-
-        renderWall("all");
-
-        /* ========== 爱心区肖像权说明展开/收起 ========== */
-        (function () {
-            const note = document.getElementById("consentNote");
-            const toggle = document.getElementById("consentToggle");
-            if (!note || !toggle) return;
-            toggle.addEventListener("click", () => {
-                const isOpen = note.classList.toggle("open");
-                toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-            });
-        })();
-
-        /* ========== 滚动入场动画 ========== */
-        (function () {
-            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-            const revealTargets = document.querySelectorAll(
-                "section, .highlight-box, .exp-item, .honors-list li, .media-subhead, " +
-                ".filter-bar, .heart-gallery-container, .consent-note, .honor-cert-card, " +
-                ".film-strip, .portfolio-note, .marquee-band"
-            );
-
-            document.querySelectorAll(".honors-list").forEach(list => {
-                Array.from(list.children).forEach((li, i) => {
-                    li.style.transitionDelay = (i * 0.06) + "s";
-                });
-            });
-            document.querySelectorAll(".grid-2").forEach(grid => {
-                Array.from(grid.children).forEach((box, i) => {
-                    box.style.transitionDelay = (i * 0.12) + "s";
-                });
-            });
-
-            if (reduceMotion || !("IntersectionObserver" in window)) {
-                revealTargets.forEach(el => el.classList.add("reveal", "in"));
-                return;
-            }
-
-            revealTargets.forEach(el => el.classList.add("reveal"));
-
-            const io = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("in");
-                        io.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0, rootMargin: "0px 0px -70px 0px" });
-
-            revealTargets.forEach(el => io.observe(el));
-        })();
-    </script>
-</body>
-</html>
+            { src: "climbing.jpg",        title:
