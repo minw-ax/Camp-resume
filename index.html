@@ -28,6 +28,9 @@
             --text-light: #666666;
             --card-bg: #FFFDFC;
             --border-color: #D8E5DD;
+            --stem: #2E7D32;
+            --music: #6A1B9A;
+            --sports: #C62828;
         }
 
         body {
@@ -47,7 +50,8 @@
 
         a, button, .tag, .filter-btn, .case-tab, .polaroid, .photo-card, .film-frame,
         .lb-nav, .lb-close, .cert-link, .cert-modal-close, .consent-toggle,
-        .honor-cert-card, .device-hint-close, .tl-node, .tl-replay, .tl-puppet, .mini-img {
+        .honor-cert-card, .device-hint-close, .tl-node, .tl-replay, .tl-puppet, .mini-img,
+        .step-dot, .step-slider {
             cursor: pointer;
         }
 
@@ -167,37 +171,114 @@
         ul { padding-left: 20px; margin-top: 10px; }
         li { margin-bottom: 8px; color: #444; }
 
-        /* ===== How I Teach a Skill 强化 ===== */
-        .case-tabs { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 24px; }
-        .case-tab { background: #fff; border: 1.5px solid #DDE7E1; color: var(--primary); padding: 8px 20px; border-radius: 24px; font-size: 0.9em; font-weight: 600; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-family: inherit; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
-        .case-tab:hover { border-color: var(--primary); background: #F4F8F6; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(46,92,78,0.1); }
-        .case-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 10px rgba(46, 92, 78, 0.25); }
-        
-        .case-intro { font-size: 0.9em; color: #5C7A6C; font-style: italic; margin: 4px 0 20px; min-height: 1.5em; }
-        
-        /* STEM 徽章 */
-        .stem-badge { background: #E8F5E9; color: #2E7D32; font-size: 0.55em; padding: 4px 10px; border-radius: 20px; vertical-align: middle; margin-left: 12px; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: 0.5px; border: 1px solid #A5D6A7; text-transform: uppercase; box-shadow: 0 2px 6px rgba(46,125,50,0.1); white-space: nowrap; }
+        /* ===== NEW: How I Teach a Skill — 动态时间线 + 悬浮气泡 ===== */
+        .skill-lab-wrap { position: relative; padding: 10px 0 20px; }
 
-        /* 六步流程卡片加强 */
-        .loop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-        .loop-step { position: relative; background: #F8FBF9; border: 1px solid #DCE8E2; border-radius: 14px; padding: 24px 18px 16px; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 2px 5px rgba(0,0,0,0.02); border-top: 4px solid var(--primary); }
-        .loop-step:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(46,92,78,0.1); border-color: #BFD6C8; }
-        
-        /* 增加流程感的大序号水印 */
-        .loop-step::after { content: attr(data-step); position: absolute; top: 10px; right: 15px; font-size: 4em; font-weight: 800; color: rgba(46,92,78,0.06); font-family: 'Lora', serif; pointer-events: none; line-height: 1; }
-        
-        .loop-step h4 { font-family: 'Lora', serif; color: var(--primary); font-size: 1.05em; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
-        .loop-step h4::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
-        .loop-line { font-size: 0.82em; color: #4C6659; line-height: 1.5; margin-bottom: 9px; }
-        .loop-line b { display: block; color: #2E5C4E; font-size: 0.78em; letter-spacing: .6px; text-transform: uppercase; margin-bottom: 2px; }
-        .loop-signal { font-size: 0.78em; color: #7A5C2E; background: #FDF8EC; border: 1px solid #EDE2C8; border-radius: 8px; padding: 7px 10px; line-height: 1.45; margin-top: auto; }
+        /* 悬浮气泡 */
+        .skill-bubbles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+        .skill-bubble {
+            position: absolute; pointer-events: auto;
+            padding: 8px 18px; border-radius: 999px;
+            font-size: 0.78em; font-weight: 700; letter-spacing: 0.5px;
+            color: #fff; white-space: nowrap;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            animation: bubbleFloat 6s ease-in-out infinite alternate;
+            opacity: 0.9;
+            transition: transform 0.3s ease;
+        }
+        .skill-bubble:hover { transform: scale(1.12); opacity: 1; }
+        .bubble-stem   { background: var(--stem);   top: 4%;    left: -8%;  animation-delay: 0s;   }
+        .bubble-music  { background: var(--music);  top: 30%;   right: -8%; animation-delay: -2s;  }
+        .bubble-sports { background: var(--sports); bottom: 12%; left: -6%;  animation-delay: -4s;  }
+        @keyframes bubbleFloat {
+            0%   { transform: translateY(0) rotate(-2deg); }
+            100% { transform: translateY(-14px) rotate(2deg); }
+        }
 
-        /* 定位句强化 */
-        .positioning { margin: 26px auto 0; max-width: 760px; background: #FFFDF6; border: 2px dashed #EADFC8; border-left: 6px solid #D4A373; border-radius: 14px; padding: 20px 26px; font-family: 'Lora', serif; font-size: 1.08em; color: #4A6B5D; text-align: left; line-height: 1.6; box-shadow: 0 8px 24px rgba(46,92,78,0.08); position: relative; }
-        .positioning::before { content: '💡'; position: absolute; top: -12px; left: 20px; font-size: 1.5em; }
-        .positioning strong { color: var(--primary); font-size: 1.1em; }
+        /* 案例切换 tab */
+        .case-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 20px; position: relative; z-index: 1; }
+        .case-tab {
+            background: #fff; border: 1.5px solid #DDE7E1; color: var(--primary);
+            padding: 8px 18px; border-radius: 24px; font-size: 0.88em; font-weight: 600;
+            transition: all 0.25s ease; font-family: inherit;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .case-tab:hover { border-color: var(--primary); background: #F4F8F6; transform: translateY(-2px); }
+        .case-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 10px rgba(46,92,78,0.25); }
 
-        .ba-wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch; margin-top: 26px; }
+        .case-intro { font-size: 0.9em; color: #5C7A6C; font-style: italic; margin: 0 0 24px; min-height: 1.5em; position: relative; z-index: 1; }
+
+        /* 动态时间线 */
+        .step-timeline { position: relative; z-index: 1; margin-bottom: 22px; }
+        .step-dots { display: flex; justify-content: space-between; position: relative; padding: 0 8px; }
+        .step-dots::before {
+            content: ''; position: absolute; top: 50%; left: 24px; right: 24px; height: 3px;
+            background: #E3EDE7; border-radius: 2px; z-index: 0;
+        }
+        .step-dot {
+            position: relative; z-index: 1;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: #fff; border: 3px solid #D8E5DD;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.82em; color: #9CB8A9;
+            transition: all 0.35s cubic-bezier(.2,.7,.3,1);
+            font-family: inherit; border: 3px solid #D8E5DD;
+        }
+        .step-dot.active {
+            background: #D4A373; border-color: #D4A373; color: #fff;
+            transform: scale(1.15);
+            box-shadow: 0 6px 18px rgba(212,163,115,0.4);
+        }
+        .step-dot.done {
+            background: var(--primary); border-color: var(--primary); color: #fff;
+        }
+        .step-dot-label {
+            position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
+            font-size: 0.68em; font-weight: 700; color: #6E8C7D; white-space: nowrap;
+            text-align: center; transition: color 0.3s;
+        }
+        .step-dot.active + .step-dot-label { color: #D4A373; }
+        .step-dot.done + .step-dot-label { color: var(--primary); }
+
+        /* 滑块 */
+        .step-slider-wrap { margin-top: 38px; padding: 0 8px; position: relative; z-index: 1; }
+        .step-slider {
+            -webkit-appearance: none; width: 100%; height: 6px; border-radius: 3px;
+            background: linear-gradient(90deg, #6FAE90, #2E5C4E);
+            outline: none; cursor: pointer;
+        }
+        .step-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+            background: #fff; border: 3px solid var(--primary); cursor: grab;
+            box-shadow: 0 2px 8px rgba(46,92,78,0.25);
+            transition: transform 0.2s;
+        }
+        .step-slider::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.15); }
+
+        /* 详情卡片 */
+        .step-detail-card {
+            background: #fff; border: 1px solid #DCE8E2; border-left: 5px solid var(--primary);
+            border-radius: 16px; padding: 28px 26px; min-height: 180px;
+            position: relative; z-index: 1;
+            box-shadow: 0 6px 20px rgba(46,92,78,0.06);
+            animation: detailFadeIn 0.4s cubic-bezier(.2,.7,.3,1);
+        }
+        @keyframes detailFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+        .step-detail-card h4 {
+            font-family: 'Lora', serif; color: var(--primary); font-size: 1.15em; margin-bottom: 14px;
+        }
+        .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .detail-cell { font-size: 0.86em; line-height: 1.6; color: #3C4F46; }
+        .detail-cell b {
+            display: block; font-size: 0.72em; letter-spacing: 0.8px;
+            text-transform: uppercase; margin-bottom: 4px;
+        }
+        .detail-cell.mine b   { color: var(--primary); }
+        .detail-cell.theirs b { color: #8A6D3B; }
+        .detail-cell.signal b { color: #7A5C2E; }
+        .detail-cell.signal { background: #FDF8EC; border-radius: 8px; padding: 10px 12px; }
+
+        .ba-wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch; margin-top: 26px; position: relative; z-index: 1; }
         .ba-card { border-radius: 12px; padding: 16px 18px; font-size: 0.9em; line-height: 1.55; }
         .ba-card.before { background: #FDF7F6; border: 1px solid #EFD9D4; border-left: 5px solid #C9A6A0; }
         .ba-card.after { background: #F4FAF6; border: 1px solid #D5E8DC; border-left: 5px solid var(--primary); }
@@ -206,7 +287,7 @@
         .ba-card.after b { color: var(--primary); }
         .ba-card .quote { font-family: 'Lora', serif; font-style: italic; font-size: 1.08em; color: #3C4F46; }
         .ba-arrow { display: flex; align-items: center; justify-content: center; font-size: 1.5em; color: #9CB8A9; }
-        .plan-cta { margin-top: 20px; text-align: center; }
+        .plan-cta { margin-top: 20px; text-align: center; position: relative; z-index: 1; }
 
         .cert-link { display: inline-block; background: #fff; border: 1.5px solid var(--primary); color: var(--primary); font-size: 0.82em; font-weight: 600; padding: 5px 15px; border-radius: 999px; transition: all .25s ease; font-family: inherit; }
         .cert-link:hover { background: var(--primary); color: #fff; }
@@ -307,7 +388,7 @@
         .hc-title { font-weight: 700; color: var(--primary); font-size: 0.92em; }
         .hc-sub { font-size: 0.76em; color: var(--text-light); }
 
-        /* ===== 摄影作品集 (提速到 40s) ===== */
+        /* ===== 摄影作品集 ===== */
         .portfolio-note { display: flex; align-items: flex-start; gap: 10px; background: #F1F7F3; border: 1px dashed #BFD6C8; border-radius: 10px; padding: 12px 16px; font-size: 0.86em; color: #557163; line-height: 1.55; margin-bottom: 22px; }
         .portfolio-note .pn-icon { flex-shrink: 0; font-size: 1.05em; line-height: 1.4; }
         .film-strip { background-color: #111; padding: 35px 0; position: relative; overflow: hidden; border-radius: 12px; box-shadow: inset 0 0 30px rgba(0,0,0,0.9); }
@@ -394,7 +475,9 @@
         }
 
         @media (max-width: 860px) {
-            .loop-grid { grid-template-columns: repeat(2, 1fr); }
+            .detail-grid { grid-template-columns: 1fr; gap: 12px; }
+            .step-dot { width: 38px; height: 38px; font-size: 0.75em; }
+            .step-dots::before { left: 20px; right: 20px; }
             .tl-detail-grid { grid-template-columns: 1fr; gap: 12px; }
             .tl-node { width: 64px; }
             .tl-dot { width: 44px; height: 44px; font-size: .95em; }
@@ -443,15 +526,15 @@
             .kids-lineup img { max-width: 100%; }
             .kids-lineup--inline { margin: 6px auto 20px; }
             .kids-lineup--inline img { max-width: 100%; }
-            .positioning { font-size: 0.95em; padding: 14px 16px; }
-            .loop-grid { grid-template-columns: 1fr; gap: 12px; }
-            .loop-step { padding: 18px 16px 14px; }
             .ba-wrap { grid-template-columns: 1fr; }
             .ba-arrow { transform: rotate(90deg); font-size: 1.2em; }
             .tl-detail { padding: 18px; }
             .puppet-layout { flex-direction: column; }
             .skill-panel { width: 100%; flex-direction: row; flex-wrap: wrap; }
             .skill-item { flex: 1 1 40%; }
+            .skill-bubbles { display: none; }
+            .step-detail-card { padding: 20px 18px; }
+            .step-dot-label { font-size: 0.6em; }
         }
 
         @media (max-width: 480px) {
@@ -466,10 +549,11 @@
 
         @media (prefers-reduced-motion: reduce) {
             .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-            .marquee-track, .film-track, .floating-icon, .polaroid, .photo-wrapper::before, header::before, header::after { animation: none !important; }
+            .marquee-track, .film-track, .floating-icon, .polaroid, .photo-wrapper::before, header::before, header::after, .skill-bubble { animation: none !important; }
             .photo-wrapper, header > p, h1, .subtitle, .availability-line, .keywords, .quality-sticker, .cert-modal-inner, .kids-lineup { animation: none !important; }
             .tl-puppet.swaying-a, .tl-puppet.swaying-b, .tl-audience span, .tl-node.active .tl-dot::after { animation: none !important; }
             .tl-progress { transition: none !important; }
+            .step-detail-card { animation: none !important; }
         }
     </style>
 </head>
@@ -547,49 +631,62 @@
             <br><br>
             Follow my everyday moments on Instagram: <strong>@Sabrinao3o_5353</strong></p>
 
-            <!-- 定位句恢复并强化 -->
             <div class="positioning">
                 <strong>I don’t just list skills.</strong> I turn them into teachable progressions, camper-led projects, and visible wins — so a child leaves able to say <em>“I made it, I fixed it, and I can explain how.”</em>
             </div>
         </section>
 
-        <!-- How I Teach a Skill (增加流程感、新增两个项目、拉大间距) -->
+        <!-- ===== NEW: How I Teach a Skill — 动态时间线 + 悬浮气泡 ===== -->
         <section id="skillLoop" class="reveal">
-            <h2>How I Teach a Skill — End to End <span class="stem-badge">Parent Favorite: STEM</span></h2>
-            <p class="section-sub">
-                Most counselors can run an activity. I design the learning arc: I break a skill into wins a child can finish,
-                coach the failure instead of taking over, and get every camper to a visible result they can explain.
-                Pick a case below — the six steps stay the same, the content changes.
-            </p>
-
-            <div class="case-tabs" id="caseTabs">
-                <button type="button" class="case-tab active" data-case="arm">🦾 Paper Robot Arm</button>
-                <button type="button" class="case-tab" data-case="scope">🔭 DIY Telescope</button>
-                <button type="button" class="case-tab" data-case="flute">🎵 Straw Pan Flute</button>
-                <button type="button" class="case-tab" data-case="uke">🎸 Ukulele</button>
-                <button type="button" class="case-tab" data-case="basketball">🏀 Basketball Shooting</button>
-                <button type="button" class="case-tab" data-case="bookbinding">📖 Hand-bound Book</button>
-            </div>
-
-            <p class="case-intro" id="caseIntro"></p>
-
-            <!-- 添加了带步骤序号水印的卡片渲染 -->
-            <div class="loop-grid" id="loopGrid"></div>
-
-            <div class="ba-wrap">
-                <div class="ba-card before">
-                    <b>Before the session</b>
-                    <span class="quote">“I can’t do it. You do it.”</span>
+            <div class="skill-lab-wrap">
+                <!-- 悬浮气泡 -->
+                <div class="skill-bubbles" aria-hidden="true">
+                    <span class="skill-bubble bubble-stem">🔬 STEM</span>
+                    <span class="skill-bubble bubble-music">🎵 MUSIC</span>
+                    <span class="skill-bubble bubble-sports">🏀 SPORTS</span>
                 </div>
-                <div class="ba-arrow" aria-hidden="true">→</div>
-                <div class="ba-card after">
-                    <b>After the session</b>
-                    <span class="quote">“I made it, I fixed it, and I can explain how.”</span>
-                </div>
-            </div>
 
-            <div class="plan-cta">
-                <button type="button" class="cert-link" data-doc="teachingPlan">📄 See my one-page teaching plan</button>
+                <h2>How I Teach a Skill — The Complete Guide Parents Love</h2>
+                <p class="section-sub">
+                    Most counselors can run an activity. I design the learning arc: I break a skill into wins a child can finish,
+                    coach the failure instead of taking over, and get every camper to a visible result they can explain.
+                    Drag the slider or click any step to walk through it.
+                </p>
+
+                <div class="case-tabs" id="caseTabs">
+                    <button type="button" class="case-tab active" data-case="arm">🦾 Paper Robot Arm</button>
+                    <button type="button" class="case-tab" data-case="scope">🔭 DIY Telescope</button>
+                    <button type="button" class="case-tab" data-case="flute">🎵 Straw Pan Flute</button>
+                </div>
+
+                <p class="case-intro" id="caseIntro"></p>
+
+                <!-- 动态时间线 -->
+                <div class="step-timeline">
+                    <div class="step-dots" id="stepDots"></div>
+                    <div class="step-slider-wrap">
+                        <input type="range" class="step-slider" id="stepSlider" min="0" max="5" value="0" step="1" aria-label="Skill teaching step">
+                    </div>
+                </div>
+
+                <!-- 详情卡片 -->
+                <div class="step-detail-card" id="stepDetail"></div>
+
+                <div class="ba-wrap">
+                    <div class="ba-card before">
+                        <b>Before the session</b>
+                        <span class="quote">“I can’t do it. You do it.”</span>
+                    </div>
+                    <div class="ba-arrow" aria-hidden="true">→</div>
+                    <div class="ba-card after">
+                        <b>After the session</b>
+                        <span class="quote">“I made it, I fixed it, and I can explain how.”</span>
+                    </div>
+                </div>
+
+                <div class="plan-cta">
+                    <button type="button" class="cert-link" data-doc="teachingPlan">📄 See my one-page teaching plan</button>
+                </div>
             </div>
         </section>
 
@@ -686,7 +783,6 @@
                 <button type="button" class="tl-replay" id="tlReplay">▶ Replay timeline</button>
             </div>
 
-            <!-- 极小缩略图 -->
             <div class="mini-gallery">
                 <div class="mini-img" onclick="openLightboxImg('puppet-prep.jpg')"><img src="puppet-prep.jpg" alt="Materials"></div>
                 <div class="mini-img" onclick="openLightboxImg('puppet-cutouts.jpg')"><img src="puppet-cutouts.jpg" alt="Cutouts"></div>
@@ -1027,87 +1123,130 @@
             document.getElementById("honorCertCard").addEventListener("click", function() { visiblePhotos = honorCerts; openLightbox(0); });
         }
 
-        // ===== 3. 技能教学 Tabs（新增案例） =====
+        // ===== 3. 技能教学 — 动态时间线 =====
         var teachData = {
-            arm: { intro: "Paper robot arm — ages 8–14. Teaches structural tension and joint mechanics.", steps: [
-                { name: "Notice", what: "Check fine-motor comfort and whether they understand flat vs. rolled paper.", campers: "Roll a test strip and press it.", signal: "Says rolled is stiffer." },
-                { name: "Chunk", what: "Split into arm segments → joints → gripper → pull-string.", campers: "Finish one segment, test it.", signal: "Names the next part." },
-                { name: "Model", what: "Build one arm, narrating every choice: tape placement, hinge tightness.", campers: "Point to a design choice.", signal: "Explains why I taped it." },
-                { name: "Coach", what: "Ask 'is it the joint, the string, or the angle?' instead of fixing it.", campers: "Test the grab, name one suspect.", signal: "Retries without handing it to me." },
-                { name: "Remix", what: "Change one variable: joint tightness or string length.", campers: "Re-test and say what changed.", signal: "Changes one thing." },
-                { name: "Show", what: "Demonstrate picking up a target object.", campers: "Explain the fix in their own words.", signal: "Explains cause and effect." }
-            ]},
-            scope: { intro: "DIY telescope — ages 10–15. Teaches optics and focus mechanics.", steps: [
-                { name: "Notice", what: "Safety first: no sun. Check comfort with lenses.", campers: "Repeat the no-sun rule.", signal: "Repeats the rule." },
-                { name: "Chunk", what: "Hold lenses → find clear distance → roll tube → mount.", campers: "Do one chunk at a time.", signal: "Lists chunks." },
-                { name: "Model", what: "Slide lenses indoors to sharpen an image.", campers: "Predict the direction of focus.", signal: "Predicts focus." },
-                { name: "Coach", what: "Ask 'which lens moved?' instead of sliding it for them.", campers: "Adjust and check the image.", signal: "Adjusts lens independently." },
-                { name: "Remix", what: "Change lens order or tube length.", campers: "Re-test and observe.", signal: "Changes one thing." },
-                { name: "Show", what: "Focus on a target across the room.", campers: "Explain the lens order.", signal: "Explains lens order." }
-            ]},
-            flute: { intro: "Straw pan flute — ages 8–14. Teaches pitch, acoustics, and measurement.", steps: [
-                { name: "Notice", what: "Check pitch confidence and breath control.", campers: "Hum high and low.", signal: "Predicts shorter=higher." },
-                { name: "Chunk", what: "Cut seven straws to specific lengths.", campers: "Cut one at a time and blow it.", signal: "Says which is higher." },
-                { name: "Model", what: "Blow a row of straws long to short.", campers: "Point to the highest pitch.", signal: "Points correctly." },
-                { name: "Coach", what: "Ask 'is the clay leaking?' when a note is flat.", campers: "Blow and fix the seal.", signal: "Adjusts one straw." },
-                { name: "Remix", what: "Change straw length or clay thickness.", campers: "Re-test the pitch.", signal: "Changes one thing." },
-                { name: "Show", what: "Play a simple melody.", campers: "Explain one adjustment.", signal: "Plays and names fix." }
-            ]},
-            uke: { intro: "Ukulele starter — ages 8–14. Teaches rhythm, chord transitions, and resilience.", steps: [
-                { name: "Notice", what: "Check rhythm confidence and hand strength.", campers: "Clap a beat.", signal: "Chooses a role (strum/sing)." },
-                { name: "Chunk", what: "One chord → two-chord switch → add a beat.", campers: "Master one chord.", signal: "Switches without stopping." },
-                { name: "Model", what: "Play the whole song so they hear the goal.", campers: "Hum the song back.", signal: "Hums the song." },
-                { name: "Coach", what: "Keep the beat with my body, don't correct every finger.", campers: "Keep playing through a mistake.", signal: "Keeps going through error." },
-                { name: "Remix", what: "Change hand position to get a cleaner ring.", campers: "Try a new position.", signal: "Tries a new grip." },
-                { name: "Show", what: "Play one verse for the group.", campers: "Name the hardest part.", signal: "Names progress." }
-            ]},
-            basketball: { intro: "Basketball shooting form — ages 10–16. Focuses on body mechanics and self-correction.", steps: [
-                { name: "Notice", what: "Watch their stance, balance, and elbow alignment.", campers: "Shoot 3 close shots.", signal: "Names where the ball usually goes." },
-                { name: "Chunk", what: "Feet → Elbow → Follow-through.", campers: "Practice just the arm motion.", signal: "Repeats motion without ball." },
-                { name: "Model", what: "Shoot with perfect form, slow and exaggerated.", campers: "Point to my elbow angle.", signal: "Sees the 90-degree elbow." },
-                { name: "Coach", what: "Ask 'where did it land?' instead of saying 'aim higher'.", campers: "Retrieve the ball and adjust.", signal: "Changes stance on their own." },
-                { name: "Remix", what: "Change one thing: elbow tuck or guide hand.", campers: "Try changing one body part.", signal: "Tries a new hand placement." },
-                { name: "Show", what: "Shoot from the free-throw line.", campers: "Explain their miss and fix.", signal: "Explains the mechanics." }
-            ]},
-            bookbinding: { intro: "Hand-bound journal — ages 9–14. Teaches patience, sequencing, and fine-motor control.", steps: [
-                { name: "Notice", what: "Check needle safety and frustration tolerance.", campers: "Sort pages and feel the thread.", signal: "Holds needle safely." },
-                { name: "Chunk", what: "Fold pages → Punch holes → Thread needle → Stitch.", campers: "Complete one signature.", signal: "Can name the next step." },
-                { name: "Model", what: "Show the first stitch slowly, focusing on tension.", campers: "Watch the thread tension.", signal: "Says 'not too tight'." },
-                { name: "Coach", what: "Ask 'is the thread loose enough?' instead of fixing the knot.", campers: "Adjust knot tension.", signal: "Fixes a tangled thread." },
-                { name: "Remix", what: "Change thread thickness or hole spacing.", campers: "Re-stitch a small section.", signal: "Chooses a new pattern." },
-                { name: "Show", what: "Open the book flat.", campers: "Explain how the stitch holds.", signal: "Explains page binding." }
-            ]}
+            arm: {
+                intro: "Paper robot arm — white paper, tape & straws. Teaches linkage mechanics: push/pull becomes open/close.",
+                steps: [
+                    { name: "Notice",   mine: "Show a flat strip vs. a rolled strip. Ask which one will hold the arm up.", theirs: "Roll a test strip and press it. Feel which is stiffer.", signal: "Camper says “rolled is stiffer” before building." },
+                    { name: "Chunk",    mine: "Split into: arm segments → straw joints → gripper → pull-string → test grab.", theirs: "Finish one segment, test it, then ask for the next.", signal: "Camper names the next part without me." },
+                    { name: "Model",    mine: "Build one arm slowly, narrating why I tape the joint here and how loose the hinge should be.", theirs: "Watch, then point to one choice I made and say why.", signal: "Camper explains a taped joint." },
+                    { name: "Coach",    mine: "When the gripper drops the object, ask “is it the joint, the string, or the angle?” — don't fix it.", theirs: "Test the grab, name one suspect, try a fix.", signal: "Camper retries without handing it to me." },
+                    { name: "Remix",    mine: "Change one variable only: joint tape wraps, string length, or gripper angle.", theirs: "Change one thing, re-test, say what changed.", signal: "Camper changes one variable on their own." },
+                    { name: "Show",     mine: "Camper picks up a target object and explains the fix that made it work.", theirs: "Demo the grab and explain one fix in their own words.", signal: "Camper explains “push = close” out loud." }
+                ]
+            },
+            scope: {
+                intro: "DIY telescope — convex + concave lens & cardboard tube. Safety first: no sun, ever. Teaches optics and focus.",
+                steps: [
+                    { name: "Notice",   mine: "Show the two lenses. Make every camper repeat “never look at the sun” before touching one.", theirs: "Sort lenses by feel: thick-middle vs. thin-middle.", signal: "Camper repeats the no-sun rule and sorts both lenses." },
+                    { name: "Chunk",    mine: "Split into: roll outer tube → fix convex lens → roll inner tube → fix concave lens → slide to focus.", theirs: "Do one chunk, check the image, then ask for the next.", signal: "Camper lists the chunks in order." },
+                    { name: "Model",    mine: "Indoors, slide the lenses until the image sharpens: “closer = blurry, further = sharp.”", theirs: "Watch and predict which way the image will move.", signal: "Camper predicts “move it closer / further.”" },
+                    { name: "Coach",    mine: "When blurry, ask “which lens moved, and which way?” instead of sliding it for them.", theirs: "Slide one lens, check the image, tell me the direction.", signal: "Camper adjusts one lens on their own." },
+                    { name: "Remix",    mine: "If still blurry, change one variable: lens order, lens distance, or tube length.", theirs: "Change one variable, re-test, say what changed.", signal: "Camper changes one variable and re-tests." },
+                    { name: "Show",     mine: "Each pair focuses on a target across the room and explains which lens is in front and which way they moved it.", theirs: "Focus and explain the lens order and focus direction.", signal: "Camper explains “convex front, slide to focus.”" }
+                ]
+            },
+            flute: {
+                intro: "Straw pan flute — straws & clay. Teaches pitch: shorter air column = higher note. Seven straws, one scale.",
+                steps: [
+                    { name: "Notice",   mine: "Blow a long straw and a short straw. Ask which sounds higher and why.", theirs: "Listen and point to the shorter straw as higher.", signal: "Camper predicts “shorter = higher.”" },
+                    { name: "Chunk",    mine: "Mark lengths → cut → seal one end with clay → line up on card → play a scale.", theirs: "Cut one straw, blow it, then ask for the next length.", signal: "Camper says which straw will sound higher." },
+                    { name: "Model",    mine: "Blow a row of straws from long to short so they hear the scale go up before sealing.", theirs: "Listen and point to the highest straw.", signal: "Camper points to the highest straw correctly." },
+                    { name: "Coach",    mine: "When a note is flat, ask “is the straw too long, or is the clay leaking?”", theirs: "Blow, listen, name one suspect, try a fix.", signal: "Camper adjusts one straw without me re-cutting." },
+                    { name: "Remix",    mine: "Change one variable only: straw length, clay thickness, or blowing angle.", theirs: "Change one thing, re-blow, say what changed.", signal: "Camper changes one variable and re-tests." },
+                    { name: "Show",     mine: "Each camper plays a short melody (Twinkle or a scale) and explains which straw they adjusted.", theirs: "Play a melody and explain one adjustment.", signal: "Camper plays and says “short straw = high note.”" }
+                ]
+            }
         };
 
+        var currentCase = "arm";
+        var currentStep = 0;
         var caseTabs = document.getElementById("caseTabs");
-        var loopGrid = document.getElementById("loopGrid");
         var caseIntro = document.getElementById("caseIntro");
+        var stepDots = document.getElementById("stepDots");
+        var stepSlider = document.getElementById("stepSlider");
+        var stepDetail = document.getElementById("stepDetail");
 
-        function renderTeach(key) {
-            var data = teachData[key];
-            if (!data || !loopGrid) return;
+        function renderSteps() {
+            var data = teachData[currentCase];
+            if (!data || !stepDots) return;
             if (caseIntro) caseIntro.textContent = data.intro;
-            loopGrid.innerHTML = "";
+
+            // 渲染圆点
+            stepDots.innerHTML = "";
             data.steps.forEach(function (s, i) {
-                var el = document.createElement("div");
-                el.className = "loop-step";
-                // 注入步骤序号，增强流程感
-                el.setAttribute('data-step', '0' + (i + 1));
-                el.innerHTML = '<h4>' + s.name + '</h4><div class="loop-line"><b>What I do</b>' + s.what + '</div><div class="loop-line"><b>Campers do</b>' + s.campers + '</div><div class="loop-signal">Signal: ' + s.signal + '</div>';
-                loopGrid.appendChild(el);
+                var dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "step-dot";
+                dot.textContent = (i + 1);
+                dot.setAttribute("aria-label", "Step " + (i + 1) + ": " + s.name);
+                dot.addEventListener("click", function () {
+                    currentStep = i;
+                    updateStepUI();
+                });
+                stepDots.appendChild(dot);
+
+                var label = document.createElement("span");
+                label.className = "step-dot-label";
+                label.textContent = s.name;
+                stepDots.appendChild(label);
             });
+
+            stepSlider.max = data.steps.length - 1;
+            stepSlider.value = 0;
+            currentStep = 0;
+            updateStepUI();
         }
 
-        if (caseTabs && loopGrid) {
-            renderTeach("arm");
+        function updateStepUI() {
+            var data = teachData[currentCase];
+            if (!data || !stepDetail) return;
+            var s = data.steps[currentStep];
+
+            // 更新圆点
+            var dots = stepDots.querySelectorAll(".step-dot");
+            dots.forEach(function (dot, i) {
+                dot.classList.toggle("active", i === currentStep);
+                dot.classList.toggle("done", i < currentStep);
+            });
+
+            // 更新滑块
+            stepSlider.value = currentStep;
+
+            // 更新详情卡片
+            stepDetail.innerHTML = '<h4>' + (currentStep + 1) + '. ' + s.name + '</h4>' +
+                '<div class="detail-grid">' +
+                    '<div class="detail-cell mine"><b>What I do</b>' + s.mine + '</div>' +
+                    '<div class="detail-cell theirs"><b>Campers do</b>' + s.theirs + '</div>' +
+                    '<div class="detail-cell signal"><b>Growth signal</b>' + s.signal + '</div>' +
+                '</div>';
+
+            // 重新触发动画
+            stepDetail.style.animation = 'none';
+            void stepDetail.offsetWidth;
+            stepDetail.style.animation = '';
+        }
+
+        if (caseTabs) {
             caseTabs.addEventListener("click", function (e) {
                 var tab = e.target.closest(".case-tab");
                 if (!tab) return;
                 caseTabs.querySelectorAll(".case-tab").forEach(function (t) { t.classList.remove("active"); });
                 tab.classList.add("active");
-                renderTeach(tab.dataset.case);
+                currentCase = tab.dataset.case;
+                renderSteps();
             });
         }
+
+        if (stepSlider) {
+            stepSlider.addEventListener("input", function () {
+                currentStep = parseInt(this.value, 10);
+                updateStepUI();
+            });
+        }
+
+        renderSteps();
 
         // ===== 4. 弹窗与证书 =====
         var docModal = document.getElementById("docModal");
