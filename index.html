@@ -28,9 +28,6 @@
             --text-light: #666666;
             --card-bg: #FFFDFC;
             --border-color: #D8E5DD;
-            --stem: #2E7D32;
-            --music: #6A1B9A;
-            --sports: #C62828;
         }
 
         body {
@@ -171,31 +168,34 @@
         ul { padding-left: 20px; margin-top: 10px; }
         li { margin-bottom: 8px; color: #444; }
 
-        /* ===== NEW: How I Teach a Skill — 动态时间线 + 悬浮气泡 ===== */
+        /* ===== 技能教学 ===== */
         .skill-lab-wrap { position: relative; padding: 10px 0 20px; }
 
-        /* 悬浮气泡 */
         .skill-bubbles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
         .skill-bubble {
             position: absolute; pointer-events: auto;
-            padding: 8px 18px; border-radius: 999px;
-            font-size: 0.78em; font-weight: 700; letter-spacing: 0.5px;
-            color: #fff; white-space: nowrap;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            width: 68px; height: 68px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; line-height: 1.1;
+            font-size: 0.6em; font-weight: 800; letter-spacing: 0.6px;
+            color: #2E5C4E;
+            background: rgba(46, 92, 78, 0.07);
+            border: 1.5px solid rgba(46, 92, 78, 0.18);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 6px 16px rgba(46,92,78,0.08);
             animation: bubbleFloat 6s ease-in-out infinite alternate;
-            opacity: 0.9;
-            transition: transform 0.3s ease;
+            opacity: 0.85;
+            transition: transform 0.3s ease, opacity 0.3s ease;
         }
-        .skill-bubble:hover { transform: scale(1.12); opacity: 1; }
-        .bubble-stem   { background: var(--stem);   top: 4%;    left: -8%;  animation-delay: 0s;   }
-        .bubble-music  { background: var(--music);  top: 30%;   right: -8%; animation-delay: -2s;  }
-        .bubble-sports { background: var(--sports); bottom: 12%; left: -6%;  animation-delay: -4s;  }
+        .skill-bubble:hover { transform: scale(1.1); opacity: 1; }
+        .bubble-stem   { top: 2%;    left: -52px;  animation-delay: 0s;   }
+        .bubble-music  { top: 36%;   right: -52px; animation-delay: -2s;  }
+        .bubble-sports { bottom: 6%; left: -52px;  animation-delay: -4s;  }
         @keyframes bubbleFloat {
-            0%   { transform: translateY(0) rotate(-2deg); }
-            100% { transform: translateY(-14px) rotate(2deg); }
+            0%   { transform: translateY(0); }
+            100% { transform: translateY(-12px); }
         }
 
-        /* 案例切换 tab */
         .case-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 20px; position: relative; z-index: 1; }
         .case-tab {
             background: #fff; border: 1.5px solid #DDE7E1; color: var(--primary);
@@ -208,12 +208,11 @@
 
         .case-intro { font-size: 0.9em; color: #5C7A6C; font-style: italic; margin: 0 0 24px; min-height: 1.5em; position: relative; z-index: 1; }
 
-        /* 动态时间线 */
         .step-timeline { position: relative; z-index: 1; margin-bottom: 22px; }
         .step-dots { display: flex; justify-content: space-between; position: relative; padding: 0 8px; }
         .step-dots::before {
             content: ''; position: absolute; top: 50%; left: 24px; right: 24px; height: 3px;
-            background: #E3EDE7; border-radius: 2px; z-index: 0;
+            background: #E3EDE7; border-radius: 2px; z-index: 0; transform: translateY(-50%);
         }
         .step-dot {
             position: relative; z-index: 1;
@@ -222,7 +221,7 @@
             display: flex; align-items: center; justify-content: center;
             font-weight: 700; font-size: 0.82em; color: #9CB8A9;
             transition: all 0.35s cubic-bezier(.2,.7,.3,1);
-            font-family: inherit; border: 3px solid #D8E5DD;
+            font-family: inherit;
         }
         .step-dot.active {
             background: #D4A373; border-color: #D4A373; color: #fff;
@@ -232,16 +231,8 @@
         .step-dot.done {
             background: var(--primary); border-color: var(--primary); color: #fff;
         }
-        .step-dot-label {
-            position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
-            font-size: 0.68em; font-weight: 700; color: #6E8C7D; white-space: nowrap;
-            text-align: center; transition: color 0.3s;
-        }
-        .step-dot.active + .step-dot-label { color: #D4A373; }
-        .step-dot.done + .step-dot-label { color: var(--primary); }
 
-        /* 滑块 */
-        .step-slider-wrap { margin-top: 38px; padding: 0 8px; position: relative; z-index: 1; }
+        .step-slider-wrap { margin-top: 34px; padding: 0 8px; position: relative; z-index: 1; }
         .step-slider {
             -webkit-appearance: none; width: 100%; height: 6px; border-radius: 3px;
             background: linear-gradient(90deg, #6FAE90, #2E5C4E);
@@ -255,14 +246,24 @@
         }
         .step-slider::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.15); }
 
-        /* 详情卡片 */
         .step-detail-card {
             background: #fff; border: 1px solid #DCE8E2; border-left: 5px solid var(--primary);
             border-radius: 16px; padding: 28px 26px; min-height: 180px;
-            position: relative; z-index: 1;
+            position: relative; z-index: 1; overflow: hidden;
             box-shadow: 0 6px 20px rgba(46,92,78,0.06);
             animation: detailFadeIn 0.4s cubic-bezier(.2,.7,.3,1);
         }
+        .step-detail-card::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: url('your-photo.jpg');
+            background-size: cover;
+            background-position: center 25%;
+            opacity: 0.10;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .step-detail-card > * { position: relative; z-index: 1; }
         @keyframes detailFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
         .step-detail-card h4 {
             font-family: 'Lora', serif; color: var(--primary); font-size: 1.15em; margin-bottom: 14px;
@@ -276,7 +277,7 @@
         .detail-cell.mine b   { color: var(--primary); }
         .detail-cell.theirs b { color: #8A6D3B; }
         .detail-cell.signal b { color: #7A5C2E; }
-        .detail-cell.signal { background: #FDF8EC; border-radius: 8px; padding: 10px 12px; }
+        .detail-cell.signal { background: rgba(253,248,236,0.85); border-radius: 8px; padding: 10px 12px; }
 
         .ba-wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch; margin-top: 26px; position: relative; z-index: 1; }
         .ba-card { border-radius: 12px; padding: 16px 18px; font-size: 0.9em; line-height: 1.55; }
@@ -287,7 +288,6 @@
         .ba-card.after b { color: var(--primary); }
         .ba-card .quote { font-family: 'Lora', serif; font-style: italic; font-size: 1.08em; color: #3C4F46; }
         .ba-arrow { display: flex; align-items: center; justify-content: center; font-size: 1.5em; color: #9CB8A9; }
-        .plan-cta { margin-top: 20px; text-align: center; position: relative; z-index: 1; }
 
         .cert-link { display: inline-block; background: #fff; border: 1.5px solid var(--primary); color: var(--primary); font-size: 0.82em; font-weight: 600; padding: 5px 15px; border-radius: 999px; transition: all .25s ease; font-family: inherit; }
         .cert-link:hover { background: var(--primary); color: #fff; }
@@ -312,13 +312,20 @@
         .tl-caption { position: absolute; left: 15%; right: 15%; bottom: 18px; z-index: 5; text-align: center; color: #FFF3D9; font-family: 'Lora', serif; font-style: italic; font-size: 0.92em; background: rgba(10,8,5,.78); border: 1px solid rgba(255,220,150,.18); border-radius: 10px; padding: 10px 16px; opacity: 0; transition: opacity 0.5s; transform: translateY(10px); }
         .tl-caption.show { opacity: 1; transform: translateY(0); }
         .tl-caption .cap-label { display: block; font-family: 'Inter', sans-serif; font-style: normal; font-size: 0.75em; color: #D4A373; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
-        .skill-panel { width: 220px; flex-shrink: 0; background: #F8FBF9; border: 1px solid #DCE8E2; border-radius: 16px; padding: 20px 15px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 20px rgba(0,0,0,0.02); }
+
+        .puppet-side { width: 230px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px; }
+        .skill-panel { width: 100%; background: #F8FBF9; border: 1px solid #DCE8E2; border-radius: 16px; padding: 20px 15px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 20px rgba(0,0,0,0.02); }
         .skill-panel h4 { font-family: 'Lora', serif; color: var(--primary); font-size: 1em; text-align: center; margin-bottom: 5px; border-bottom: 1px dashed #BFD6C8; padding-bottom: 10px; }
         .skill-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #fff; border: 1px solid #D8E5DD; border-radius: 10px; font-size: 0.85em; color: #999; font-weight: 600; transition: all 0.5s ease; opacity: 0.5; transform: translateX(10px); }
         .skill-item.active { opacity: 1; transform: translateX(0); color: var(--primary); border-color: #6FAE90; background: #EAF2ED; box-shadow: 0 4px 10px rgba(46,92,78,0.1); }
         .skill-icon { font-size: 1.2em; }
         .skill-item.active .skill-icon { animation: popIcon 0.5s ease; }
         @keyframes popIcon { 0% { transform: scale(0.5); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+        .puppet-photo { width: 100%; border-radius: 14px; overflow: hidden; border: 3px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.15); cursor: pointer; transition: transform .3s ease; }
+        .puppet-photo:hover { transform: translateY(-3px) scale(1.02); }
+        .puppet-photo img { width: 100%; height: 160px; object-fit: cover; display: block; }
+
         .tl-timeline { position: relative; margin: 30px 0 20px; padding: 0 24px; }
         .tl-track { position: absolute; left: 48px; right: 48px; top: 26px; height: 4px; background: #E3EDE7; border-radius: 2px; z-index: 0; }
         .tl-progress { height: 100%; width: 0%; background: linear-gradient(90deg, #6FAE90, #2E5C4E); transition: width .7s ease; border-radius: 2px; }
@@ -338,10 +345,6 @@
         .tl-controls { display: flex; justify-content: flex-end; margin-top: 10px; }
         .tl-replay { background: #fff; border: 1.5px solid #DDE7E1; color: var(--primary); padding: 5px 14px; border-radius: 999px; font-size: 0.8em; font-weight: 600; font-family: inherit; transition: all 0.2s; }
         .tl-replay:hover { background: #F4F8F6; transform: translateY(-1px); }
-        .mini-gallery { display: flex; gap: 8px; margin-top: 24px; justify-content: flex-start; }
-        .mini-img { width: 60px; height: 60px; border-radius: 8px; overflow: hidden; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.3s; }
-        .mini-img img { width: 100%; height: 100%; object-fit: cover; }
-        .mini-img:hover { transform: scale(1.2) rotate(5deg); z-index: 10; }
 
         /* ===== 爱心拍立得 ===== */
         .heart-gallery-container { position: relative; width: 100%; height: 480px; max-width: 800px; margin: 0 auto 130px; }
@@ -478,7 +481,6 @@
             .detail-grid { grid-template-columns: 1fr; gap: 12px; }
             .step-dot { width: 38px; height: 38px; font-size: 0.75em; }
             .step-dots::before { left: 20px; right: 20px; }
-            .tl-detail-grid { grid-template-columns: 1fr; gap: 12px; }
             .tl-node { width: 64px; }
             .tl-dot { width: 44px; height: 44px; font-size: .95em; }
             .tl-label { font-size: .7em; }
@@ -530,11 +532,12 @@
             .ba-arrow { transform: rotate(90deg); font-size: 1.2em; }
             .tl-detail { padding: 18px; }
             .puppet-layout { flex-direction: column; }
+            .puppet-side { width: 100%; }
             .skill-panel { width: 100%; flex-direction: row; flex-wrap: wrap; }
             .skill-item { flex: 1 1 40%; }
             .skill-bubbles { display: none; }
             .step-detail-card { padding: 20px 18px; }
-            .step-dot-label { font-size: 0.6em; }
+            .puppet-photo img { height: 180px; }
         }
 
         @media (max-width: 480px) {
@@ -627,67 +630,9 @@
         <!-- About Me -->
         <section class="reveal">
             <h2>About Me</h2>
-            <p>I’m a sophomore studying Computer Science at Xiangtan University. My passion lives outdoors. I’ve been a camp counselor for two summers, solo-traveled to 30+ cities, and climbed multiple high-altitude peaks. As an ENFP, I’m all about bringing high energy, building tight-knit groups, and having a radar for the quiet kid who might feel left out. I love blending outdoor survival skills, youth leadership, photography, and music to create a space where campers can genuinely grow. I tend to be patient and consistent rather than loud, and I’m at my best with kids who need a steady adult in their corner.
-            <br><br>
-            Follow my everyday moments on Instagram: <strong>@Sabrinao3o_5353</strong></p>
-
-            <div class="positioning">
-                <strong>I don’t just list skills.</strong> I turn them into teachable progressions, camper-led projects, and visible wins — so a child leaves able to say <em>“I made it, I fixed it, and I can explain how.”</em>
-            </div>
-        </section>
-
-        <!-- ===== NEW: How I Teach a Skill — 动态时间线 + 悬浮气泡 ===== -->
-        <section id="skillLoop" class="reveal">
-            <div class="skill-lab-wrap">
-                <!-- 悬浮气泡 -->
-                <div class="skill-bubbles" aria-hidden="true">
-                    <span class="skill-bubble bubble-stem">🔬 STEM</span>
-                    <span class="skill-bubble bubble-music">🎵 MUSIC</span>
-                    <span class="skill-bubble bubble-sports">🏀 SPORTS</span>
-                </div>
-
-                <h2>How I Teach a Skill — The Complete Guide Parents Love</h2>
-                <p class="section-sub">
-                    Most counselors can run an activity. I design the learning arc: I break a skill into wins a child can finish,
-                    coach the failure instead of taking over, and get every camper to a visible result they can explain.
-                    Drag the slider or click any step to walk through it.
-                </p>
-
-                <div class="case-tabs" id="caseTabs">
-                    <button type="button" class="case-tab active" data-case="arm">🦾 Paper Robot Arm</button>
-                    <button type="button" class="case-tab" data-case="scope">🔭 DIY Telescope</button>
-                    <button type="button" class="case-tab" data-case="flute">🎵 Straw Pan Flute</button>
-                </div>
-
-                <p class="case-intro" id="caseIntro"></p>
-
-                <!-- 动态时间线 -->
-                <div class="step-timeline">
-                    <div class="step-dots" id="stepDots"></div>
-                    <div class="step-slider-wrap">
-                        <input type="range" class="step-slider" id="stepSlider" min="0" max="5" value="0" step="1" aria-label="Skill teaching step">
-                    </div>
-                </div>
-
-                <!-- 详情卡片 -->
-                <div class="step-detail-card" id="stepDetail"></div>
-
-                <div class="ba-wrap">
-                    <div class="ba-card before">
-                        <b>Before the session</b>
-                        <span class="quote">“I can’t do it. You do it.”</span>
-                    </div>
-                    <div class="ba-arrow" aria-hidden="true">→</div>
-                    <div class="ba-card after">
-                        <b>After the session</b>
-                        <span class="quote">“I made it, I fixed it, and I can explain how.”</span>
-                    </div>
-                </div>
-
-                <div class="plan-cta">
-                    <button type="button" class="cert-link" data-doc="teachingPlan">📄 See my one-page teaching plan</button>
-                </div>
-            </div>
+            <p>I’m a sophomore studying Computer Science at Xiangtan University. My passion lives outdoors. I’ve been a camp counselor for two summers, solo-traveled to 30+ cities, and climbed multiple high-altitude peaks. As an ENFP, I’m all about bringing high energy, building tight-knit groups, and having a radar for the quiet kid who might feel left out. I love blending outdoor survival skills, youth leadership, photography, and music to create a space where campers can genuinely grow. I tend to be patient and consistent rather than loud, and I’m at my best with kids who need a steady adult in their corner.</p>
+            <p>I actively participate in various volunteer activities and have accumulated over 200 hours of volunteer service (incomplete statistics).</p>
+            <p>Follow my everyday moments on Instagram: <strong>@Sabrinao3o_5353</strong></p>
         </section>
 
         <!-- Camp & Youth Leadership -->
@@ -721,77 +666,7 @@
             </div>
         </section>
 
-        <!-- Shadow Puppet Show -->
-        <section id="puppetShow" class="reveal">
-            <h2>Shadow Puppet Show — A Story Told by Kids</h2>
-            <p class="section-sub">One cardboard frame, one lamp, four days. Watch the curtains part and the timeline auto-play as you scroll into view. On the right, you'll see the exact skills each camper unlocked along the way.</p>
-
-            <div class="puppet-layout">
-                <div class="tl-stage-container">
-                    <div class="tl-stage" id="tlStage">
-                        <div class="tl-curtain left"></div>
-                        <div class="tl-curtain right"></div>
-                        
-                        <div class="tl-puppet" id="tlPuppetA" style="left: 25%; top: 30%;">
-                            <svg viewBox="0 0 100 130"><g fill="#1A1008"><path d="M50 18c-8 0-14 5-14 12 0 4-3 6-3 10 0 3 2 5 5 5l-6 6 4 10h4l2-8 4 26h-8l-3 22h8l4-14 5 18h6l-2-22-4-30h6l4 30h6l-4-32 8-6-4-10 2-8c-3-1-6-2-8-5-3-2-6-4-11-4z"/></g></svg>
-                            <span class="stick"></span>
-                        </div>
-
-                        <div class="tl-puppet" id="tlPuppetB" style="left: 65%; top: 30%;">
-                            <svg viewBox="0 0 100 130"><g fill="#1A1008"><path d="M50 22c-9 0-15 6-15 13 0 5-4 7-4 12 0 4 3 6 6 6l-7 8 6 12h6l2-10 6 30h-10l-4 20h10l6-14 8 16h8l-6-24-4-28h6l4 30h8l-4-32 10-8-6-12 4-8c-4-1-8-2-10-6-3-2-7-5-12-5z"/></g></svg>
-                            <span class="stick"></span>
-                        </div>
-
-                        <div class="tl-caption" id="tlCaption">
-                            <span class="cap-label" id="capLabel">Day 0</span>
-                            <span class="cap-line" id="capLine">Setting up the stage...</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-panel" id="skillPanel">
-                    <h4>Skills Unlocked</h4>
-                    <div class="skill-item" data-skill="build">
-                        <span class="skill-icon">✂️</span> Hands-on Creativity
-                    </div>
-                    <div class="skill-item" data-skill="write">
-                        <span class="skill-icon">📖</span> Storytelling
-                    </div>
-                    <div class="skill-item" data-skill="express">
-                        <span class="skill-icon">🎭</span> Expression &amp; Focus
-                    </div>
-                    <div class="skill-item" data-skill="team">
-                        <span class="skill-icon">🤝</span> Teamwork
-                    </div>
-                </div>
-            </div>
-
-            <div class="tl-timeline">
-                <div class="tl-track"><div class="tl-progress" id="tlProgress"></div></div>
-                <div class="tl-nodes" id="tlNodes">
-                    <button type="button" class="tl-node active" data-step="0"><span class="tl-dot">0</span><span class="tl-label">Set Up</span></button>
-                    <button type="button" class="tl-node" data-step="1"><span class="tl-dot">1</span><span class="tl-label">Build</span></button>
-                    <button type="button" class="tl-node" data-step="2"><span class="tl-dot">2</span><span class="tl-label">Write</span></button>
-                    <button type="button" class="tl-node" data-step="3"><span class="tl-dot">3</span><span class="tl-label">Rehearse</span></button>
-                    <button type="button" class="tl-node" data-step="4"><span class="tl-dot">4</span><span class="tl-label">Show</span></button>
-                </div>
-            </div>
-
-            <div class="tl-detail" id="tlDetail"></div>
-            
-            <div class="tl-controls">
-                <button type="button" class="tl-replay" id="tlReplay">▶ Replay timeline</button>
-            </div>
-
-            <div class="mini-gallery">
-                <div class="mini-img" onclick="openLightboxImg('puppet-prep.jpg')"><img src="puppet-prep.jpg" alt="Materials"></div>
-                <div class="mini-img" onclick="openLightboxImg('puppet-cutouts.jpg')"><img src="puppet-cutouts.jpg" alt="Cutouts"></div>
-                <div class="mini-img" onclick="openLightboxImg('puppet-hold.jpg')"><img src="puppet-hold.jpg" alt="Holding"></div>
-                <div class="mini-img" onclick="openLightboxImg('puppet-watch.jpg')"><img src="puppet-watch.jpg" alt="Audience"></div>
-            </div>
-        </section>
-
-        <!-- Highlight Moments -->
+        <!-- Highlight Moments (moved here) -->
         <section class="reveal">
             <h2>Highlight Moments with Campers</h2>
             <p style="margin-bottom: 25px; color: #666; text-align: center;">Building connections, one small moment at a time.</p>
@@ -839,6 +714,55 @@
             </div>
         </section>
 
+        <!-- ===== 技能教学（移到营地经历后，与技能板块放一起） ===== -->
+        <section id="skillLoop" class="reveal">
+            <div class="skill-lab-wrap">
+                <div class="skill-bubbles" aria-hidden="true">
+                    <span class="skill-bubble bubble-stem">STEM</span>
+                    <span class="skill-bubble bubble-music">MUSIC</span>
+                    <span class="skill-bubble bubble-sports">SPORTS</span>
+                </div>
+
+                <h2>How I Actually Teach a Skill</h2>
+                <p class="section-sub">
+                    Most counselors can run an activity. I design the learning arc: I break a skill into wins a child can finish,
+                    coach the failure instead of taking over, and get every camper to a visible result they can explain.
+                    Drag the slider or click any step to walk through it.
+                </p>
+
+                <div class="case-tabs" id="caseTabs">
+                    <button type="button" class="case-tab active" data-case="arm">🦾 Paper Robot Arm</button>
+                    <button type="button" class="case-tab" data-case="scope">🔭 DIY Telescope</button>
+                    <button type="button" class="case-tab" data-case="flute">🎵 Straw Pan Flute</button>
+                    <button type="button" class="case-tab" data-case="ukulele">🎸 Ukulele</button>
+                    <button type="button" class="case-tab" data-case="basketball">🏀 Basketball</button>
+                </div>
+
+                <p class="case-intro" id="caseIntro"></p>
+
+                <div class="step-timeline">
+                    <div class="step-dots" id="stepDots"></div>
+                    <div class="step-slider-wrap">
+                        <input type="range" class="step-slider" id="stepSlider" min="0" max="5" value="0" step="1" aria-label="Skill teaching step">
+                    </div>
+                </div>
+
+                <div class="step-detail-card" id="stepDetail"></div>
+
+                <div class="ba-wrap">
+                    <div class="ba-card before">
+                        <b>Before the session</b>
+                        <span class="quote">“I can’t do it. You do it.”</span>
+                    </div>
+                    <div class="ba-arrow" aria-hidden="true">→</div>
+                    <div class="ba-card after">
+                        <b>After the session</b>
+                        <span class="quote">“I made it, I fixed it, and I can explain how.”</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Outdoor & Skills -->
         <section class="reveal">
             <h2>Outdoor &amp; Skills</h2>
@@ -879,6 +803,74 @@
             </div>
 
             <div class="dynamic-grid" id="photoWall"></div>
+        </section>
+
+        <!-- 皮影戏（改标题，删四张照片，留一张放旁边） -->
+        <section id="puppetShow" class="reveal">
+            <h2>How I Would Plan a Small Activity Project That Helps Kids Grow</h2>
+            <p class="section-sub">One cardboard frame, one lamp, four days. Watch the curtains part and the timeline auto-play as you scroll into view. On the right, you'll see the exact skills each camper unlocked along the way.</p>
+
+            <div class="puppet-layout">
+                <div class="tl-stage-container">
+                    <div class="tl-stage" id="tlStage">
+                        <div class="tl-curtain left"></div>
+                        <div class="tl-curtain right"></div>
+                        
+                        <div class="tl-puppet" id="tlPuppetA" style="left: 25%; top: 30%;">
+                            <svg viewBox="0 0 100 130"><g fill="#1A1008"><path d="M50 18c-8 0-14 5-14 12 0 4-3 6-3 10 0 3 2 5 5 5l-6 6 4 10h4l2-8 4 26h-8l-3 22h8l4-14 5 18h6l-2-22-4-30h6l4 30h6l-4-32 8-6-4-10 2-8c-3-1-6-2-8-5-3-2-6-4-11-4z"/></g></svg>
+                            <span class="stick"></span>
+                        </div>
+
+                        <div class="tl-puppet" id="tlPuppetB" style="left: 65%; top: 30%;">
+                            <svg viewBox="0 0 100 130"><g fill="#1A1008"><path d="M50 22c-9 0-15 6-15 13 0 5-4 7-4 12 0 4 3 6 6 6l-7 8 6 12h6l2-10 6 30h-10l-4 20h10l6-14 8 16h8l-6-24-4-28h6l4 30h8l-4-32 10-8-6-12 4-8c-4-1-8-2-10-6-3-2-7-5-12-5z"/></g></svg>
+                            <span class="stick"></span>
+                        </div>
+
+                        <div class="tl-caption" id="tlCaption">
+                            <span class="cap-label" id="capLabel">Day 0</span>
+                            <span class="cap-line" id="capLine">Setting up the stage...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="puppet-side">
+                    <div class="skill-panel" id="skillPanel">
+                        <h4>Skills Unlocked</h4>
+                        <div class="skill-item" data-skill="build">
+                            <span class="skill-icon">✂️</span> Hands-on Creativity
+                        </div>
+                        <div class="skill-item" data-skill="write">
+                            <span class="skill-icon">📖</span> Storytelling
+                        </div>
+                        <div class="skill-item" data-skill="express">
+                            <span class="skill-icon">🎭</span> Expression &amp; Focus
+                        </div>
+                        <div class="skill-item" data-skill="team">
+                            <span class="skill-icon">🤝</span> Teamwork
+                        </div>
+                    </div>
+                    <div class="puppet-photo" onclick="openLightboxImg('puppet-prep.jpg')">
+                        <img src="puppet-prep.jpg" alt="Shadow puppet project preparation">
+                    </div>
+                </div>
+            </div>
+
+            <div class="tl-timeline">
+                <div class="tl-track"><div class="tl-progress" id="tlProgress"></div></div>
+                <div class="tl-nodes" id="tlNodes">
+                    <button type="button" class="tl-node active" data-step="0"><span class="tl-dot">0</span><span class="tl-label">Set Up</span></button>
+                    <button type="button" class="tl-node" data-step="1"><span class="tl-dot">1</span><span class="tl-label">Build</span></button>
+                    <button type="button" class="tl-node" data-step="2"><span class="tl-dot">2</span><span class="tl-label">Write</span></button>
+                    <button type="button" class="tl-node" data-step="3"><span class="tl-dot">3</span><span class="tl-label">Rehearse</span></button>
+                    <button type="button" class="tl-node" data-step="4"><span class="tl-dot">4</span><span class="tl-label">Show</span></button>
+                </div>
+            </div>
+
+            <div class="tl-detail" id="tlDetail"></div>
+            
+            <div class="tl-controls">
+                <button type="button" class="tl-replay" id="tlReplay">▶ Replay timeline</button>
+            </div>
         </section>
 
         <!-- Honors & Leadership -->
@@ -1006,7 +998,7 @@
         </div>
     </div>
 
-    <!-- 文档弹窗 -->
+    <!-- 文档弹窗（保留结构但无入口，可忽略） -->
     <div class="cert-modal" id="docModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
         <div class="cert-modal-inner wide">
             <button type="button" class="cert-modal-close" id="docClose" aria-label="Close">&times;</button>
@@ -1123,7 +1115,12 @@
             document.getElementById("honorCertCard").addEventListener("click", function() { visiblePhotos = honorCerts; openLightbox(0); });
         }
 
-        // ===== 3. 技能教学 — 动态时间线 =====
+        function openLightboxImg(src) {
+            visiblePhotos = [{ src: src, title: "" }];
+            openLightbox(0);
+        }
+
+        // ===== 3. 技能教学 — 动态时间线（含尤克里里和篮球） =====
         var teachData = {
             arm: {
                 intro: "Paper robot arm — white paper, tape & straws. Teaches linkage mechanics: push/pull becomes open/close.",
@@ -1157,6 +1154,28 @@
                     { name: "Remix",    mine: "Change one variable only: straw length, clay thickness, or blowing angle.", theirs: "Change one thing, re-blow, say what changed.", signal: "Camper changes one variable and re-tests." },
                     { name: "Show",     mine: "Each camper plays a short melody (Twinkle or a scale) and explains which straw they adjusted.", theirs: "Play a melody and explain one adjustment.", signal: "Camper plays and says “short straw = high note.”" }
                 ]
+            },
+            ukulele: {
+                intro: "Ukulele — four strings, four chords. Teaches rhythm and chord changes: simple progressions become sing-along songs.",
+                steps: [
+                    { name: "Notice",   mine: "Strum an open string and a pressed fret. Ask which sounds higher and why.", theirs: "Press a string at different frets and listen to the pitch change.", signal: "Camper says “shorter string = higher note.”" },
+                    { name: "Chunk",    mine: "Split into: holding posture → one-finger chord (C) → strumming pattern → chord switch (C to G).", theirs: "Practice one chunk until it feels okay, then ask for the next.", signal: "Camper moves from C to G without stopping." },
+                    { name: "Model",    mine: "Slowly switch between two chords, narrating which finger moves first and how to keep the rhythm.", theirs: "Watch, then mimic the switch at half speed.", signal: "Camper switches chords slowly without losing the strum." },
+                    { name: "Coach",    mine: "When a chord buzzes, ask “is your finger too far from the fret, or is another finger touching a string?”", theirs: "Check finger placement, adjust, and try again.", signal: "Camper fixes a buzz without me touching the uke." },
+                    { name: "Remix",    mine: "Change one variable: strumming pattern, chord order, or tempo.", theirs: "Change one thing, play again, say what changed.", signal: "Camper adds a new strum pattern on their own." },
+                    { name: "Show",     mine: "Camper plays a short song (two chords) and explains one chord they fixed.", theirs: "Perform a mini-song and explain a finger adjustment.", signal: "Camper plays and says “I moved my finger closer to the fret.”" }
+                ]
+            },
+            basketball: {
+                intro: "Basketball — dribbling, passing, and shooting. Teaches coordination and teamwork: small wins become a real game.",
+                steps: [
+                    { name: "Notice",   mine: "Bounce a ball with fingertips vs. palm. Ask which gives better control.", theirs: "Dribble with fingertips and feel the difference.", signal: "Camper says “fingertips = control.”" },
+                    { name: "Chunk",    mine: "Split into: stationary dribble → walking dribble → chest pass → set shot → layup.", theirs: "Practice one skill, then ask for the next.", signal: "Camper does 10 dribbles without losing the ball." },
+                    { name: "Model",    mine: "Demonstrate a set shot slowly: feet, elbow, follow-through. Narrate each part.", theirs: "Watch and copy the form without shooting first.", signal: "Camper mimics the follow-through." },
+                    { name: "Coach",    mine: "When a shot misses, ask “was it your feet, elbow, or follow-through?”", theirs: "Name one part, adjust, and shoot again.", signal: "Camper self-corrects one shooting mechanic." },
+                    { name: "Remix",    mine: "Change one variable: distance, speed, or add a defender (light pressure).", theirs: "Change one thing, try again, say what changed.", signal: "Camper shoots from a new distance on their own." },
+                    { name: "Show",     mine: "Camper demonstrates a dribble-to-shot sequence and explains one fix.", theirs: "Perform the sequence and explain a mechanic.", signal: "Camper says “I bent my knees more on the shot.”" }
+                ]
             }
         };
 
@@ -1173,7 +1192,6 @@
             if (!data || !stepDots) return;
             if (caseIntro) caseIntro.textContent = data.intro;
 
-            // 渲染圆点
             stepDots.innerHTML = "";
             data.steps.forEach(function (s, i) {
                 var dot = document.createElement("button");
@@ -1186,11 +1204,6 @@
                     updateStepUI();
                 });
                 stepDots.appendChild(dot);
-
-                var label = document.createElement("span");
-                label.className = "step-dot-label";
-                label.textContent = s.name;
-                stepDots.appendChild(label);
             });
 
             stepSlider.max = data.steps.length - 1;
@@ -1204,17 +1217,14 @@
             if (!data || !stepDetail) return;
             var s = data.steps[currentStep];
 
-            // 更新圆点
             var dots = stepDots.querySelectorAll(".step-dot");
             dots.forEach(function (dot, i) {
                 dot.classList.toggle("active", i === currentStep);
                 dot.classList.toggle("done", i < currentStep);
             });
 
-            // 更新滑块
             stepSlider.value = currentStep;
 
-            // 更新详情卡片
             stepDetail.innerHTML = '<h4>' + (currentStep + 1) + '. ' + s.name + '</h4>' +
                 '<div class="detail-grid">' +
                     '<div class="detail-cell mine"><b>What I do</b>' + s.mine + '</div>' +
@@ -1222,7 +1232,6 @@
                     '<div class="detail-cell signal"><b>Growth signal</b>' + s.signal + '</div>' +
                 '</div>';
 
-            // 重新触发动画
             stepDetail.style.animation = 'none';
             void stepDetail.offsetWidth;
             stepDetail.style.animation = '';
